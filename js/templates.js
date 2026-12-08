@@ -1,11 +1,11 @@
 const FIXED = {
-  uni: 'Bangladesh Army University of Science and Technology (BAUST), Saidpur',
-  dept: 'Department of Information and Communication Technology (ICT)'
+  uni: 'Department of Information and Communication Technology (ICT)',
+  dept: 'Bangladesh Army University of Science and Technology (BAUST), Saidpur'
 };
 // Bangla names used on the Bangla cover. Please check the spelling against the official Bangla names.
 const FIXED_BN = {
-  uni: 'বাংলাদেশ আর্মি ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি (বাউস্ট), সৈয়দপুর',
-  dept: 'তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ (আইসিটি)'
+  uni: 'তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ (আইসিটি)',
+  dept: 'বাংলাদেশ আর্মি ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি (বাউস্ট), সৈয়দপুর'
 };
 const THEMES = {bw:'#000000', navy:'#0b2447', royal:'#1d4ed8', grey:'#555555', charcoal:'#333333'};
 const LBL = {

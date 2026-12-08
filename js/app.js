@@ -1,7 +1,7 @@
 const KEY = 'baust-ict-cover-v4';
 const LAST = 4;
 const defaults = () => ({
-  step: 1, maxStep: 1, template: 1, theme: 'bw', lang: 'en',
+  step: 1, maxStep: 1, template: 1, theme: 'bw', lang: 'en', coverLang: 'en',
   doc: {type:'', otherType:'', code:'', courseTitle:'', title:'', expNo:'', expDate:'', subDate: isoToday(), desc:''},
   teachers: [LISTS.teachers.blank()], students: [LISTS.students.blank()]
 });
@@ -25,7 +25,7 @@ const App = {
     document.getElementById('backBtn').style.visibility = n === 1 ? 'hidden' : 'visible';
     document.getElementById('nextBtn').style.visibility = n === LAST ? 'hidden' : 'visible';
     this.labels();
-    if (n === LAST) { document.getElementById('tplSel').value = state.template; document.getElementById('themeSel').value = state.theme; }
+    if (n === LAST) { document.getElementById('tplSel').value = state.template; document.getElementById('themeSel').value = state.theme; document.getElementById('coverLangSel').value = state.coverLang || 'en'; }
     this.save();
     if (this._ready) document.getElementById('create').scrollIntoView({behavior: 'smooth', block: 'start'});
   },
@@ -43,7 +43,7 @@ const App = {
     if (!this.guard()) return;
     try { await fn(); this.toast(label + ' ' + T('ready.')); Counter.download(); } catch (e) { console.error(e); this.toast(label + ': ' + e.message); }
   },
-  setLang(l) { state.lang = l; applyLang(); Form.fill(); this.labels(); this.save(); },
+  setLang(l) { state.lang = l; state.coverLang = l; document.getElementById('coverLangSel').value = l; applyLang(); Form.fill(); this.labels(); this.save(); },
   sample() {
     Object.assign(state.doc, {type: 'Assignment', otherType: '', code: 'ICT2202', courseTitle: 'Introduction to ICT', title: 'Sample assignment title', expNo: '01', expDate: isoToday(), subDate: isoToday(), desc: ''});
     state.teachers = [{name: 'Md. Sample Teacher', desig: 'Assistant Professor'}];
@@ -57,6 +57,7 @@ const App = {
     $('backBtn').onclick = () => this.show(state.step - 1);
     document.querySelectorAll('#steps button').forEach(b => b.onclick = () => { const n = +b.dataset.step; n > state.step ? this.go(n) : this.show(n); });
     $('tplSel').onchange = e => { state.template = +e.target.value; this.save(); };
+    $('coverLangSel').onchange = e => { state.coverLang = e.target.value; this.save(); };
     $('themeSel').onchange = e => { state.theme = e.target.value; this.save(); };
     $('dlPdf').onclick = () => this.run(() => Download.pdf(), 'PDF');
     $('dlPng').onclick = () => this.run(() => Download.png(), 'PNG');

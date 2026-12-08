@@ -52,3 +52,9 @@
   .preview-frame{padding:0!important;background:#fff!important;overflow:visible!important}
 }
 .boxes>div{display:flex;flex-direction:column}.boxes .box{flex:1}
+@font-face{font-family:"Noto Serif Bengali";font-weight:400;src:url(../assets/fonts/noto-serif-bengali-bengali-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Bengali";font-weight:700;src:url(../assets/fonts/noto-serif-bengali-bengali-700-normal.woff2) format("woff2")}
+.page.lang-bn{font-family:"Noto Serif Bengali","Kalpurush","Nirmala UI",serif;line-height:1.45}
+.lang-bn .dept{font-size:20px}.lang-bn .uni{font-size:17px}
+.lang-bn .doctype{letter-spacing:0;text-transform:none}
+.lang-bn .fields{font-size:22px}.lang-bn .box{font-size:17.5px}.lang-bn .bh{font-size:21px}

@@ -1,0 +1,54 @@
+.page{--c:#000;width:794px;height:1123px;background:#fff;color:#111;font-family:"Times New Roman",Times,serif;position:relative;padding:72px 56px 64px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.page *{box-sizing:border-box}
+.page::after{content:"";position:absolute;inset:34px;border:1px solid var(--c);pointer-events:none}
+.page .logos{display:flex;justify-content:space-between;align-items:center;width:100%}
+.page .logos img,.page .logo-ph{height:108px;width:auto;max-width:150px}
+.logo-ph{display:inline-flex;align-items:center;justify-content:center;border:1px dashed #999;color:#777;font:11px Arial;width:84px;text-align:center}
+.hd{text-align:center}
+.dept{margin:18px 0 8px;font-size:21px;font-weight:700;color:var(--c)}
+.uni{font-size:18px;font-weight:700;color:var(--c)}
+.doctype{font-size:54px;font-weight:700;text-align:center;margin:40px 0 36px;color:var(--c)}
+.fields{font-size:24px;line-height:1.35}
+.fields p{margin:0 0 12px}
+.fv{overflow-wrap:anywhere;word-break:break-word}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:auto}
+.bh{font-size:23px;font-weight:700;margin:0 0 10px;color:var(--c)}
+.box{border:1px solid var(--c);padding:18px 16px;min-height:250px;display:flex;flex-direction:column;font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+.box p{margin:0 0 12px}.box p:last-child{margin-bottom:0}.box .sig{margin-top:44px}.box .dt{margin-top:18px}
+.ps+.ps{border-top:1px solid #bbb;margin-top:4px;padding-top:10px}
+.box .push{margin-top:auto;margin-bottom:0}
+.dense .box{font-size:15px}.dense .box p{margin-bottom:6px}
+.dense .fields{font-size:17px}
+.sp{display:inline-block;width:34px}
+/* T2 Modern Minimal */
+.t2::after{display:none}
+.t2{padding-left:92px}
+.t2::before{content:"";position:absolute;left:46px;top:46px;bottom:46px;width:3px;background:var(--c)}
+.t2 .logos{justify-content:flex-start;gap:16px}
+.t2 .hd{text-align:left}
+.t2 .doctype{text-align:left;font-size:50px;margin:44px 0 34px}
+.t2 .box{border:0;border-top:2px solid var(--c);padding:14px 0 0;min-height:230px}
+/* T3 Navy Professional */
+.t3::after{display:none}
+.t3{border-top:16px solid var(--c);border-bottom:5px solid var(--c)}
+.t3 .logos{justify-content:center;gap:34px}
+.t3 .doctype{border-top:1px solid var(--c);border-bottom:1px solid var(--c);padding:12px 0;margin:44px 0 36px}
+.t3 .box{border:0;border-top:4px solid var(--c);background:#fff}
+/* T4 Black & White Formal */
+.t4::after{inset:30px;border:4px double var(--c)}
+.t4 .doctype{border:1.5px solid var(--c);padding:12px;margin:44px 40px 36px;letter-spacing:3px;text-transform:uppercase;font-size:38px}
+.t4 .box{border-width:2px}
+/* T5 Royal Academic */
+.t5::after{display:none}
+.t5 .hd{border-bottom:3px solid var(--c);padding-bottom:18px}
+.t5 .doctype{text-align:left;border-left:7px solid var(--c);padding-left:18px;font-size:38px;margin:40px 0 32px}
+.t5 .box{border:1.5px solid var(--c);border-top-width:6px}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden}
+  #page,#page *{visibility:visible}
+  #page{position:absolute;left:0;top:0;margin:0}
+  .scaler{transform:none!important;width:auto!important;height:auto!important}
+  .preview-frame{padding:0!important;background:#fff!important;overflow:visible!important}
+}
+.boxes>div{display:flex;flex-direction:column}.boxes .box{flex:1}

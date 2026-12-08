@@ -1,7 +1,7 @@
 const Preview = {
   render(s) {
     const p = document.getElementById('page');
-    p.className = `page t${s.template}` + (s.students.length > 2 || s.teachers.length > 2 ? ' dense' : '');
+    p.className = `page t${s.template}` + (s.students.length > 2 || s.teachers.length > 2 ? ' dense' : '') + (s.coverLang === 'bn' ? ' lang-bn' : '');
     p.style.setProperty('--c', THEMES[s.theme] || THEMES.navy);
     p.innerHTML = Templates[s.template](s);
     this.fit();

@@ -29,7 +29,7 @@ const otherOr = (d, fb) => d.otherType || fb;
 const docLabel = (d, bn) => (bn && TYPE_BN[d.type]) || (d.type === 'Other' ? d.otherType : d.type) || (bn ? 'ডকুমেন্ট' : 'Document');
 const kindOf = (d, bn) => bn ? (KIND_BN[d.type] || otherOr(d, 'ডকুমেন্ট')) : (KIND_EN[d.type] || otherOr(d, 'Document'));
 const kindNo = (d, bn) => bn ? `${kindOf(d, true)} নং` : `${kindOf(d)} No`;
-const kindName = (d, bn) => bn ? kindOf(d, true) + (KIND_BN[d.type] ? 'নাম' : 'নাম') : `${kindOf(d)} Name`;
+const kindName = (d, bn) => bn ? kindOf(d, true) + (KIND_BN[d.type] ? 'ের নাম' : '-এর নাম') : `${kindOf(d)} Name`;
 const desigOf = (v, bn) => bn ? (DESIG_BN[v] || v) : v;
 const isoToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const logoImg = (src, alt) => `<img src="${src}" alt="${alt}" onerror="this.outerHTML='<span class=&quot;logo-ph&quot;>${alt} logo missing</span>'">`;

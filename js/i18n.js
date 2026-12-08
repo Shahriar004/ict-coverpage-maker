@@ -9,7 +9,7 @@ const BN = {
 'Submitted to':'যাকে জমা দেওয়া হচ্ছে','Teacher name':'শিক্ষকের নাম','Designation':'পদবী','Select designation':'পদবী নির্বাচন করুন','+ Add another teacher':'+ আরও শিক্ষক যোগ করুন','Remove':'মুছুন',
 'Submitted by':'যে জমা দিচ্ছে','Student name':'শিক্ষার্থীর নাম','Student ID':'শিক্ষার্থীর আইডি','Level':'লেভেল','Term':'টার্ম','Batch':'ব্যাচ',
 'Session (e.g. 2025-2026)':'সেশন (যেমন 2025-2026)','Section (optional)':'সেকশন (ঐচ্ছিক)','Additional information (optional)':'অতিরিক্ত তথ্য (ঐচ্ছিক)','+ Add another student':'+ আরও শিক্ষার্থী যোগ করুন',
-'Template and download':'টেমপ্লেট ও ডাউনলোড','Template':'টেমপ্লেট','Color theme':'রঙের থিম','Leave date of submission blank (write by hand)':'জমা দেওয়ার তারিখ ফাঁকা রাখুন (হাতে লিখবেন)',
+'Template and download':'টেমপ্লেট ও ডাউনলোড','Cover page language':'কভার পেজের ভাষা','Template':'টেমপ্লেট','Color theme':'রঙের থিম','Leave date of submission blank (write by hand)':'জমা দেওয়ার তারিখ ফাঁকা রাখুন (হাতে লিখবেন)',
 'Download PDF':'PDF ডাউনলোড','Download PNG':'PNG ডাউনলোড','Download Word':'Word ডাউনলোড','Print':'প্রিন্ট',
 'Use the step buttons above to go back and edit. Nothing is lost when you switch template or theme.':'ফিরে গিয়ে এডিট করতে উপরের ধাপের বোতাম ব্যবহার করুন। টেমপ্লেট বা থিম বদলালে কোনো তথ্য হারায় না।',
 'Back':'পিছনে','Next':'পরবর্তী','Reset form':'ফর্ম রিসেট','Live preview':'লাইভ প্রিভিউ',

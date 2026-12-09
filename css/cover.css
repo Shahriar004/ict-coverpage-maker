@@ -1,7 +1,12 @@
 .page{--c:#000;width:794px;height:1123px;background:#fff;color:#111;font-family:"Times New Roman",Times,serif;position:relative;padding:72px 56px 64px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
 .page *{box-sizing:border-box}
 .page::after{content:"";position:absolute;inset:34px;border:1px solid var(--c);pointer-events:none}
-.page .logos{display:flex;justify-content:space-between;align-items:center;width:100%}
+.page .logos{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+}
 .page .logos img,.page .logo-ph{height:108px;width:auto;max-width:150px}
 .logo-ph{display:inline-flex;align-items:center;justify-content:center;border:1px dashed #999;color:#777;font:11px Arial;width:84px;text-align:center}
 .hd{text-align:center}
@@ -24,9 +29,12 @@
 .t2::after{display:none}
 .t2{padding-left:92px}
 .t2::before{content:"";position:absolute;left:46px;top:46px;bottom:46px;width:3px;background:var(--c)}
-.t2 .logos{justify-content:flex-start;gap:16px}
+.t2 .logos{
+  justify-content:center;
+  gap:0;
+}
 .t2 .hd{text-align:left}
-.t2 .doctype{text-align:left;font-size:50px;margin:44px 0 34px}
+.t2 .doctype{text-align:left;font-size:50pxs;margin:44px 0 34px}
 .t2 .box{border:0;border-top:2px solid var(--c);padding:14px 0 0;min-height:230px}
 /* T3 Navy Professional */
 .t3::after{display:none}
@@ -52,9 +60,3 @@
   .preview-frame{padding:0!important;background:#fff!important;overflow:visible!important}
 }
 .boxes>div{display:flex;flex-direction:column}.boxes .box{flex:1}
-@font-face{font-family:"Noto Serif Bengali";font-weight:400;src:url(../assets/fonts/noto-serif-bengali-bengali-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Noto Serif Bengali";font-weight:700;src:url(../assets/fonts/noto-serif-bengali-bengali-700-normal.woff2) format("woff2")}
-.page.lang-bn{font-family:"Noto Serif Bengali","Kalpurush","Nirmala UI",serif;line-height:1.45}
-.lang-bn .dept{font-size:20px}.lang-bn .uni{font-size:17px}
-.lang-bn .doctype{letter-spacing:0;text-transform:none}
-.lang-bn .fields{font-size:22px}.lang-bn .box{font-size:17.5px}.lang-bn .bh{font-size:21px}

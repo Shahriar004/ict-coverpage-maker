@@ -18,14 +18,12 @@ const Counter = {
 
   },
 
-
   namespace() {
 
     return window.SITE?.counter?.namespace ||
       'baust-ict-cover-page-generator';
 
   },
-
 
   async hit(key, increment = false) {
 
@@ -43,19 +41,27 @@ const Counter = {
     const controller = new AbortController();
 
     const timeout = setTimeout(() => {
+
       controller.abort();
+
     }, 12000);
 
     try {
 
       const response = await fetch(url, {
+
         method: 'GET',
+
         signal: controller.signal,
+
         cache: 'no-store'
+
       });
 
       if (response.status === 404 && !increment) {
+
         return 0;
+
       }
 
       if (!response.ok) {
@@ -68,9 +74,19 @@ const Counter = {
 
       const data = await response.json();
 
+      if (
+        data.value === null ||
+        data.value === undefined ||
+        data.value === ''
+      ) {
+
+        return null;
+
+      }
+
       const value = Number(data.value);
 
-      return Number.isFinite(value)
+      return Number.isFinite(value) && value >= 0
         ? value
         : null;
 
@@ -92,11 +108,9 @@ const Counter = {
 
   },
 
-
   show(id, value) {
 
-    const element =
-      document.getElementById(id);
+    const element = document.getElementById(id);
 
     if (!element) return;
 
@@ -118,23 +132,17 @@ const Counter = {
 
   },
 
-
   async init() {
 
     if (this.initialized) return;
 
-    const stats =
-      document.getElementById('stats');
+    const stats = document.getElementById('stats');
 
     if (!stats) return;
 
     this.initialized = true;
 
     stats.hidden = false;
-
-    this.show('cViews', null);
-
-    this.show('cDl', null);
 
     let firstVisit = true;
 
@@ -145,7 +153,7 @@ const Counter = {
 
     } catch {
 
-      // Browser storage may be unavailable.
+      // Browser storage is unavailable.
 
     }
 
@@ -167,7 +175,7 @@ const Counter = {
 
         } catch {
 
-          // Continue without session storage.
+          // Continue without browser storage.
 
         }
 
@@ -179,20 +187,21 @@ const Counter = {
 
     const downloadsTask = async () => {
 
-      const downloads =
-        await this.hit('downloads');
+      const downloads = await this.hit('downloads');
 
       this.show('cDl', downloads);
 
     };
 
     await Promise.allSettled([
+
       viewsTask(),
+
       downloadsTask()
+
     ]);
 
   },
-
 
   async download() {
 
@@ -209,9 +218,6 @@ const Counter = {
 
 };
 
-
-/* Initialize statistics independently */
-
 function initializeCounter() {
 
   Counter.init().catch(error => {
@@ -225,13 +231,16 @@ function initializeCounter() {
 
 }
 
-
 if (document.readyState === 'loading') {
 
   document.addEventListener(
+
     'DOMContentLoaded',
+
     initializeCounter,
+
     { once: true }
+
   );
 
 } else {

@@ -1,187 +1,1999 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cover Page Generator</title>
-<meta name="description" content="Create professional academic cover pages for ICT assignments and lab reports.">
-<link rel="stylesheet" href="css/style.css?v=10">
-<link rel="stylesheet" href="css/form.css?v=10">
-<link rel="stylesheet" href="css/cover.css?v=10">
-<link rel="stylesheet" href="css/responsive.css?v=10">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <title>BAUST ICT Cover Page Generator</title>
+
+  <meta
+    name="description"
+    content="Create professional academic cover pages for assignments, lab reports, presentations, project reports and project proposals for BAUST ICT students.">
+
+  <meta
+    name="keywords"
+    content="BAUST, ICT, Cover Page Generator, Assignment, Lab Report, Presentation, Project Proposal">
+
+  <meta name="theme-color" content="#0F172A">
+
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+
+  <meta
+    property="og:title"
+    content="BAUST ICT Cover Page Generator">
+
+  <meta
+    property="og:description"
+    content="Create professional academic cover pages easily. Designed for BAUST ICT Department students.">
+
+
+  <!-- Favicon -->
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="assets/ict-logo.png">
+
+
+  <!-- Google Fonts -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+
+  <!-- Project stylesheets -->
+
+  <link rel="stylesheet" href="css/style.css?v=13">
+
+  <link rel="stylesheet" href="css/form.css?v=13">
+
+  <link rel="stylesheet" href="css/cover.css?v=13">
+
+  <link rel="stylesheet" href="css/responsive.css?v=13">
+
+
+  <!-- Institutional header and footer styles -->
+
+  <style>
+
+    /* ======================================
+       INSTITUTIONAL HEADER
+    ====================================== */
+
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .site-header .hlogo {
+      width: 62px;
+      height: 62px;
+      padding: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .site-header .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .site-header .brand-text strong {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .site-header .brand-text span {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+
+    /* ======================================
+       PREMIUM FOOTER
+    ====================================== */
+
+    .sf {
+      --footer-bg: #0f172a;
+      --footer-card: #1e293b;
+      --footer-accent: #5eead4;
+      --footer-text: #cbd5e1;
+      --footer-white: #f8fafc;
+      --footer-muted: #94a3b8;
+      --footer-border: rgba(148, 163, 184, 0.16);
+
+      margin-top: 32px;
+      padding: 0;
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      border-top: 4px solid #0d9488;
+    }
+
+    .sf *,
+    .sf *::before,
+    .sf *::after {
+      box-sizing: border-box;
+    }
+
+
+    /* Four-column footer */
+
+    .sf .sf-grid {
+      display: grid;
+
+      grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1.15fr)
+        minmax(0, 1fr)
+        minmax(0, 0.9fr);
+
+      align-items: start;
+
+      gap: 30px;
+
+      width: 100%;
+      max-width: 1440px;
+
+      margin: 0 auto;
+      padding: 30px 32px 26px;
+    }
+
+    .sf .sf-col {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    /* Footer section headings */
+
+    .sf .sf-col h4 {
+      position: relative;
+
+      margin: 0 0 15px;
+      padding-bottom: 9px;
+
+      color: var(--footer-accent);
+
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.6px;
+
+      text-transform: uppercase;
+    }
+
+    .sf .sf-col h4::after {
+      content: "";
+
+      position: absolute;
+      bottom: 0;
+      left: 0;
+
+      width: 28px;
+      height: 2px;
+
+      background: #0d9488;
+      border-radius: 3px;
+    }
+
+
+    /* Footer text */
+
+    .sf .sf-col p {
+      margin: 0 0 8px;
+
+      color: var(--footer-text);
+
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .sf .sf-disclaimer p {
+      max-width: 350px;
+    }
+
+
+    /* Developer names */
+
+    .sf .developer-names {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sf .developer-names p {
+      margin: 0;
+
+      color: var(--footer-white);
+
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+
+    /* Emergency contact */
+
+    .sf .sf-contact {
+      margin-top: 18px;
+    }
+
+    .sf .sf-contact h4 {
+      margin-bottom: 10px;
+    }
+
+    .sf .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      margin-bottom: 5px;
+
+      color: var(--footer-text);
+
+      font-size: 13px;
+      font-weight: 500;
+
+      text-decoration: none;
+    }
+
+    .sf .contact-link svg {
+      flex-shrink: 0;
+      color: var(--footer-accent);
+    }
+
+    .sf .contact-email {
+      display: block;
+
+      color: var(--footer-muted);
+
+      font-size: 12px;
+      line-height: 1.7;
+
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .sf .contact-link:hover,
+    .sf .contact-email:hover {
+      color: var(--footer-accent);
+    }
+
+
+    /* Quick links */
+
+    .sf .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sf .quick-links a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      color: var(--footer-text);
+
+      font-size: 14px;
+      font-weight: 500;
+
+      text-decoration: none;
+
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .sf .quick-links a span:first-child {
+      color: var(--footer-accent);
+    }
+
+    .sf .quick-links a:hover {
+      color: var(--footer-white);
+      transform: translateX(4px);
+    }
+
+
+    /* Facebook visit button */
+
+    .sf .facebook-visit {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+
+      width: 100%;
+
+      margin-top: 15px;
+      padding: 11px 12px;
+
+      background: rgba(37, 99, 235, 0.10);
+
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 9px;
+
+      color: #dbeafe;
+
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.6;
+
+      text-decoration: none;
+
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .sf .facebook-visit svg {
+      flex-shrink: 0;
+      color: #60a5fa;
+    }
+
+    .sf .facebook-visit .external-arrow {
+      margin-left: auto;
+      color: #93c5fd;
+      font-size: 16px;
+    }
+
+    .sf .facebook-visit:hover {
+      background: rgba(37, 99, 235, 0.20);
+      border-color: #60a5fa;
+    }
+
+
+    /* Website statistics */
+
+    .sf .stats-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+    }
+
+    .sf .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      min-height: 65px;
+      padding: 10px 12px;
+
+      background: var(--footer-card);
+
+      border: 1px solid var(--footer-border);
+      border-radius: 9px;
+
+      transition: border-color 0.2s ease;
+    }
+
+    .sf .stat-card:hover {
+      border-color: rgba(94, 234, 212, 0.4);
+    }
+
+    .sf .stat-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 38px;
+      height: 38px;
+
+      flex-shrink: 0;
+
+      background: rgba(13, 148, 136, 0.13);
+
+      color: var(--footer-accent);
+
+      border-radius: 8px;
+    }
+
+    .sf .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+
+      min-width: 0;
+    }
+
+    .sf .stat-info span {
+      color: var(--footer-muted);
+
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .sf .stat-info strong {
+      color: var(--footer-white);
+
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.2;
+
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+
+    /* Copyright bar */
+
+    .sf .sf-bar {
+      margin: 0;
+      padding: 15px 20px;
+
+      background: rgba(0, 0, 0, 0.12);
+
+      border-top: 1px solid var(--footer-border);
+
+      color: var(--footer-muted);
+
+      font-size: 13px;
+      line-height: 1.7;
+
+      text-align: center;
+    }
+
+
+    /* Keyboard accessibility */
+
+    .sf a:focus-visible {
+      outline: 2px solid var(--footer-accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+
+    /* Bengali typography */
+
+    html[lang="bn"] .sf {
+      font-family:
+        "Noto Sans Bengali",
+        "Hind Siliguri",
+        "Nirmala UI",
+        sans-serif;
+    }
+
+    html[lang="bn"] .sf .sf-col h4 {
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html[lang="bn"] .sf .sf-col p {
+      line-height: 1.9;
+    }
+
+
+    /* ======================================
+       RESPONSIVE HEADER AND FOOTER
+    ====================================== */
+
+    @media (max-width: 1200px) {
+
+      .sf .sf-grid {
+        gap: 24px;
+        padding: 28px 24px;
+      }
+
+    }
+
+    @media (max-width: 1050px) {
+
+      .sf .sf-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap: 26px 36px;
+        padding: 28px;
+      }
+
+      .sf .sf-disclaimer p {
+        max-width: 100%;
+      }
+
+    }
+
+    @media (max-width: 980px) {
+
+      .site-header .hlogo {
+        width: 54px;
+        height: 54px;
+      }
+
+      .site-header .brand-text strong {
+        font-size: 0.9rem;
+      }
+
+      .site-header .brand-text span {
+        font-size: 0.75rem;
+      }
+
+    }
+
+    @media (max-width: 760px) {
+
+      .site-header .brand {
+        gap: 12px;
+      }
+
+      .site-header .hlogo {
+        width: 48px;
+        height: 48px;
+      }
+
+      .site-header .brand-text strong {
+        font-size: 0.85rem;
+      }
+
+      .site-header .brand-text span {
+        font-size: 0.72rem;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .sf {
+        margin-top: 24px;
+      }
+
+      .sf .sf-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 22px;
+        padding: 24px 20px;
+      }
+
+      .sf .sf-col {
+        padding-bottom: 18px;
+
+        border-bottom:
+          1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .sf .sf-col:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .sf .sf-col h4 {
+        margin-bottom: 12px;
+      }
+
+      .sf .stats-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+      }
+
+      .sf .stat-card {
+        min-height: 70px;
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .sf .stat-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .sf .stat-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .sf .stat-info span {
+        font-size: 11px;
+      }
+
+      .sf .stat-info strong {
+        font-size: 20px;
+      }
+
+      .sf .sf-bar {
+        padding: 14px 18px;
+        font-size: 12px;
+      }
+
+    }
+
+    @media (max-width: 380px) {
+
+      .site-header .hlogo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .site-header .brand-text strong {
+        font-size: 0.78rem;
+      }
+
+      .site-header .brand-text span {
+        font-size: 0.68rem;
+      }
+
+    }
+
+    @media (max-width: 360px) {
+
+      .sf .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sf .sf-grid {
+        padding: 22px 16px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .sf a,
+      .sf .stat-card {
+        transition: none;
+      }
+
+      .sf a:hover {
+        transform: none;
+      }
+
+    }
+
+    @media print {
+
+      .sf {
+        display: none !important;
+      }
+
+    }
+
+  </style>
+
 </head>
+
+
 <body>
-<header class="site-header">
-  <div class="brand">
-    <img class="hlogo" src="assets/ict-logo.png" alt="ICT Department logo" onerror="this.style.visibility='hidden'">
-    <div class="brand-text">
-      <strong>Department of Information and Communication Technology (ICT)</strong>
-      <span>Bangladesh Army University of Science and Technology (BAUST)</span>
-    </div>
-  </div>
-  <nav class="nav">
-    <a href="#create" data-i="Create">Create</a>
-    <button type="button" class="linkbtn" data-help data-i="Help">Help</button>
-    <div class="langsw" id="langSw"><button type="button" data-l="en">English</button><button type="button" data-l="bn">বাংলা</button></div>
-  </nav>
-</header>
 
-<section class="hero">
-  <h1 data-i="Cover Page Generator">Cover Page Generator</h1>
-  <p data-i="Create Professional Academic Cover Pages Easily.">Create Professional Academic Cover Pages Easily.</p>
-  <button type="button" class="btn" id="sampleBtn" data-i="Fill Sample">Fill Sample</button>
-</section>
+  <!-- ==========================================
+       WEBSITE HEADER
+  =========================================== -->
 
-<main id="create" class="shell workspace">
-  <div class="left">
-    <div class="progress-wrap">
-      <div class="progress-top"><span data-i="Cover page progress">Cover page progress</span><b id="pct">0%</b></div>
-      <div class="bar"><i id="barFill"></i></div>
-      <ol class="steps" id="steps">
-        <li><button type="button" data-step="1"><em>01</em> <span data-i="Document">Document</span></button></li>
-        <li><button type="button" data-step="2"><em>02</em> <span data-i="Teacher">Teacher</span></button></li>
-        <li><button type="button" data-step="3"><em>03</em> <span data-i="Student">Student</span></button></li>
-        <li><button type="button" data-step="4"><em>04</em> <span data-i="Design">Design</span></button></li>
-      </ol>
+  <header class="site-header">
+
+    <div class="brand">
+
+      <img
+        src="assets/ict-logo.png"
+        alt="ICT Department Logo"
+        class="hlogo"
+        width="62"
+        height="62">
+
+      <div class="brand-text">
+
+        <strong
+          data-i="Department of Information and Communication Technology (ICT)">
+          Department of Information and Communication Technology (ICT)
+        </strong>
+
+        <span
+          data-i="Bangladesh Army University of Science and Technology (BAUST)">
+          Bangladesh Army University of Science and Technology (BAUST)
+        </span>
+
+      </div>
+
     </div>
 
-    <div class="card" id="stepBox">
-      <section class="step" data-step="1">
-        <h2 data-i="ICT document details">ICT document details</h2>
-        <div class="grid">
-          <label><span data-i="Document type">Document type</span>
-            <select data-k="type" id="f_type">
-              <option value="" data-i="Select type">Select type</option>
-              <option value="Assignment" data-i="Assignment">Assignment</option>
-              <option value="Lab Report" data-i="Lab Report">Lab Report</option>
-              <option value="Project Report" data-i="Project Report">Project Report</option>
-              <option value="Presentation Report" data-i="Presentation Report">Presentation Report</option>
-              <option value="Other" data-i="Other">Other</option>
-            </select></label>
-          <label id="otherWrap" hidden><span data-i="Specify type">Specify type</span><input type="text" data-k="otherType" id="f_otherType"></label>
-          <label><span data-i="Experiment / Assignment no.">Experiment / Assignment no.</span><input type="text" data-k="expNo" id="f_expNo" placeholder="02"></label>
-          <label><span data-i="Course code">Course code</span><input type="text" data-k="code" id="f_code" placeholder="ICT2202"></label>
-          <label class="full"><span data-i="Course title">Course title</span><input type="text" data-k="courseTitle" id="f_courseTitle"></label>
-          <label class="full"><span data-i="Experiment / Assignment / Project name">Experiment / Assignment / Project name</span><input type="text" data-k="title" id="f_title"></label>
-          <label><span data-i="Date of Experiment">Date of Experiment</span><input type="date" data-k="expDate" id="f_expDate"></label>
-          <label><span data-i="Date of Submission">Date of Submission</span><input type="date" data-k="subDate" id="f_subDate"></label>
-          <label class="full"><span data-i="Additional description (optional)">Additional description (optional)</span><textarea rows="3" data-k="desc" id="f_desc"></textarea></label>
+
+    <!-- Navigation -->
+
+    <nav class="nav" aria-label="Main navigation">
+
+      <a href="#create" data-i="Create">
+        Create
+      </a>
+
+      <button
+        type="button"
+        class="linkbtn"
+        data-help
+        data-i="Help">
+        Help
+      </button>
+
+      <div
+        class="langsw"
+        id="langSw"
+        aria-label="Website language">
+
+        <button
+          type="button"
+          class="on"
+          data-l="en"
+          aria-pressed="true">
+          English
+        </button>
+
+        <button
+          type="button"
+          data-l="bn"
+          aria-pressed="false">
+          বাংলা
+        </button>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- ==========================================
+       HERO SECTION
+  =========================================== -->
+
+  <section class="hero">
+
+    <h1 data-i="Cover Page Generator">
+      Cover Page Generator
+    </h1>
+
+    <p data-i="Create Professional Academic Cover Pages Easily.">
+      Create Professional Academic Cover Pages Easily.
+    </p>
+
+    <button
+      type="button"
+      class="btn primary"
+      id="sampleBtn"
+      data-i="Fill Sample">
+      Fill Sample
+    </button>
+
+  </section>
+
+
+  <!-- ==========================================
+       MAIN WORKSPACE
+  =========================================== -->
+
+  <main class="shell workspace" id="create">
+
+    <div class="left">
+
+
+      <!-- Progress indicator -->
+
+      <section
+        class="progress-wrap"
+        aria-label="Cover page progress">
+
+        <div class="progress-top">
+
+          <span data-i="Cover page progress">
+            Cover page progress
+          </span>
+
+          <b id="pct">0%</b>
+
         </div>
-      </section>
 
-      <section class="step" data-step="2" hidden>
-        <h2 data-i="Submitted to">Submitted to</h2>
-        <div id="teacherList"></div>
-        <button type="button" class="btn ghost" id="addTeacher" data-i="+ Add another teacher">+ Add another teacher</button>
-      </section>
-
-      <section class="step" data-step="3" hidden>
-        <h2 data-i="Submitted by">Submitted by</h2>
-        <div id="studentList"></div>
-        <button type="button" class="btn ghost" id="addStudent" data-i="+ Add another student">+ Add another student</button>
-      </section>
-
-      <section class="step" data-step="4" hidden>
-        <h2 data-i="Template and download">Template and download</h2>
-        <div class="toolbar">
-          <label><span data-i="Template">Template</span>
-            <select id="tplSel">
-              <option value="1">1 · Classic Academic</option><option value="2">2 · Modern Minimal</option>
-              <option value="3">3 · Navy Blue Professional</option><option value="4">4 · Black &amp; White Formal</option>
-              <option value="5">5 · Royal Blue Academic</option>
-            </select></label>
-          <label><span data-i="Color theme">Color theme</span>
-            <select id="themeSel">
-              <option value="bw">Black &amp; White</option><option value="navy">Navy Blue</option>
-              <option value="royal">Royal Blue</option><option value="grey">Dark Grey</option><option value="charcoal">Charcoal</option>
-            </select></label>
-          <label><span data-i="Cover page language">Cover page language</span>
-            <select id="coverLangSel"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+        <div class="bar" aria-hidden="true">
+          <i id="barFill"></i>
         </div>
-        <div class="actions">
-          <button class="btn primary" id="dlPdf" type="button" data-i="Download PDF">Download PDF</button>
-          <button class="btn primary" id="dlPng" type="button" data-i="Download PNG">Download PNG</button>
-          <button class="btn primary" id="dlDocx" type="button" data-i="Download Word">Download Word</button>
-        </div>
-        <p class="hint" data-i="Use the step buttons above to go back and edit. Nothing is lost when you switch template or theme.">Use the step buttons above to go back and edit. Nothing is lost when you switch template or theme.</p>
+
+
+        <!-- Four-step navigation -->
+
+        <ol class="steps" id="steps">
+
+          <li class="active">
+
+            <button
+              type="button"
+              data-step="1"
+              aria-current="step">
+
+              <em>1</em>
+
+              <span data-i="Document">
+                Document
+              </span>
+
+            </button>
+
+          </li>
+
+          <li>
+
+            <button type="button" data-step="2" disabled>
+
+              <em>2</em>
+
+              <span data-i="Teacher">
+                Teacher
+              </span>
+
+            </button>
+
+          </li>
+
+          <li>
+
+            <button type="button" data-step="3" disabled>
+
+              <em>3</em>
+
+              <span data-i="Student">
+                Student
+              </span>
+
+            </button>
+
+          </li>
+
+          <li>
+
+            <button type="button" data-step="4" disabled>
+
+              <em>4</em>
+
+              <span data-i="Design">
+                Design
+              </span>
+
+            </button>
+
+          </li>
+
+        </ol>
+
       </section>
+
+
+      <!-- Form container -->
+
+      <div class="card" id="stepBox">
+
+
+        <!-- ======================================
+             STEP 01 — DOCUMENT INFORMATION
+        ====================================== -->
+
+        <section class="step" data-step="1">
+
+          <h2 data-i="ICT document details">
+            ICT document details
+          </h2>
+
+          <div class="grid">
+
+
+            <!-- Document type -->
+
+            <label class="full" for="f_type">
+
+              <span data-i="Document type">
+                Document type
+              </span>
+
+              <select id="f_type" data-k="type" required>
+
+                <option value="" data-i="Select type">
+                  Select type
+                </option>
+
+                <option value="Assignment" data-i="Assignment">
+                  Assignment
+                </option>
+
+                <option value="Lab Report" data-i="Lab Report">
+                  Lab Report
+                </option>
+
+                <option value="Project Report" data-i="Project Report">
+                  Project Report
+                </option>
+
+                <option
+                  value="Presentation Report"
+                  data-i="Presentation Report">
+                  Presentation Report
+                </option>
+
+                <option
+                  value="Project Proposal"
+                  data-i="Project Proposal">
+                  Project Proposal
+                </option>
+
+                <option value="Other" data-i="Other">
+                  Other
+                </option>
+
+              </select>
+
+            </label>
+
+
+            <!-- Custom document type -->
+
+            <label
+              class="full"
+              id="otherWrap"
+              for="f_otherType"
+              hidden>
+
+              <span data-i="Specify type">
+                Specify type
+              </span>
+
+              <input
+                type="text"
+                id="f_otherType"
+                data-k="otherType"
+                maxlength="60"
+                autocomplete="off">
+
+            </label>
+
+
+            <!-- Course code -->
+
+            <label for="f_code">
+
+              <span data-i="Course code">
+                Course code
+              </span>
+
+              <input
+                type="text"
+                id="f_code"
+                data-k="code"
+                maxlength="30"
+                autocomplete="off"
+                required>
+
+            </label>
+
+
+            <!-- Course title -->
+
+            <label for="f_courseTitle">
+
+              <span data-i="Course title">
+                Course title
+              </span>
+
+              <input
+                type="text"
+                id="f_courseTitle"
+                data-k="courseTitle"
+                maxlength="150"
+                autocomplete="off"
+                required>
+
+            </label>
+
+
+            <!-- Experiment or assignment number -->
+
+            <label class="full" for="f_expNo">
+
+              <span data-i="Experiment / Assignment no.">
+                Experiment / Assignment no.
+              </span>
+
+              <input
+                type="text"
+                id="f_expNo"
+                data-k="expNo"
+                maxlength="20"
+                autocomplete="off"
+                required>
+
+            </label>
+
+
+            <!-- Document title -->
+
+            <label class="full" for="f_title">
+
+              <span data-i="Experiment / Assignment / Project name">
+                Experiment / Assignment / Project name
+              </span>
+
+              <textarea
+                id="f_title"
+                data-k="title"
+                rows="3"
+                maxlength="250"
+                required></textarea>
+
+            </label>
+
+
+            <!-- Experiment date -->
+
+            <label for="f_expDate">
+
+              <span data-i="Date of Experiment">
+                Date of Experiment
+              </span>
+
+              <input
+                type="date"
+                id="f_expDate"
+                data-k="expDate"
+                required>
+
+            </label>
+
+
+            <!-- Submission date -->
+
+            <label for="f_subDate">
+
+              <span data-i="Date of Submission">
+                Date of Submission
+              </span>
+
+              <input
+                type="date"
+                id="f_subDate"
+                data-k="subDate"
+                required>
+
+            </label>
+
+
+            <!-- Additional description -->
+
+            <label class="full" for="f_desc">
+
+              <span data-i="Additional description (optional)">
+                Additional description (optional)
+              </span>
+
+              <textarea
+                id="f_desc"
+                data-k="desc"
+                rows="4"
+                maxlength="500"></textarea>
+
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 02 — TEACHER INFORMATION
+        ====================================== -->
+
+        <section class="step" data-step="2" hidden>
+
+          <h2 data-i="Submitted to">
+            Submitted to
+          </h2>
+
+          <div id="teacherList"></div>
+
+          <button
+            type="button"
+            class="btn ghost"
+            id="addTeacher"
+            data-i="+ Add another teacher">
+            + Add another teacher
+          </button>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 03 — STUDENT INFORMATION
+        ====================================== -->
+
+        <section class="step" data-step="3" hidden>
+
+          <h2 data-i="Submitted by">
+            Submitted by
+          </h2>
+
+          <div id="studentList"></div>
+
+          <button
+            type="button"
+            class="btn ghost"
+            id="addStudent"
+            data-i="+ Add another student">
+            + Add another student
+          </button>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 04 — DESIGN AND DOWNLOAD
+        ====================================== -->
+
+        <section class="step" data-step="4" hidden>
+
+          <h2 data-i="Template and download">
+            Template and download
+          </h2>
+
+          <div class="toolbar">
+
+
+            <!-- Cover page language -->
+
+            <label class="full" for="coverLangSel">
+
+              <span data-i="Cover page language">
+                Cover page language
+              </span>
+
+              <select id="coverLangSel">
+
+                <option value="en">
+                  English
+                </option>
+
+                <option value="bn">
+                  বাংলা
+                </option>
+
+              </select>
+
+            </label>
+
+
+            <!-- Template selection -->
+
+            <label for="tplSel">
+
+              <span data-i="Template">
+                Template
+              </span>
+
+              <select id="tplSel">
+
+                <option value="1">
+                  1 · Classic Academic
+                </option>
+
+                <option value="2">
+                  2 · Modern Minimal
+                </option>
+
+                <option value="3">
+                  3 · Navy Blue Professional
+                </option>
+
+                <option value="4">
+                  4 · Black &amp; White Formal
+                </option>
+
+                <option value="5">
+                  5 · Royal Blue Academic
+                </option>
+
+              </select>
+
+            </label>
+
+
+            <!-- Color selection -->
+
+            <label for="themeSel">
+
+              <span data-i="Color theme">
+                Color theme
+              </span>
+
+              <select id="themeSel">
+
+                <option value="bw">
+                  Black &amp; White
+                </option>
+
+                <option value="navy">
+                  Navy Blue
+                </option>
+
+                <option value="royal">
+                  Royal Blue
+                </option>
+
+                <option value="grey">
+                  Dark Grey
+                </option>
+
+                <option value="charcoal">
+                  Charcoal
+                </option>
+
+              </select>
+
+            </label>
+
+          </div>
+
+
+          <!-- Download buttons -->
+
+          <div class="actions">
+
+            <button
+              type="button"
+              class="btn primary"
+              id="dlPdf"
+              data-i="Download PDF">
+              Download PDF
+            </button>
+
+            <button
+              type="button"
+              class="btn"
+              id="dlPng"
+              data-i="Download PNG">
+              Download PNG
+            </button>
+
+            <button
+              type="button"
+              class="btn"
+              id="dlDocx"
+              data-i="Download Word">
+              Download Word
+            </button>
+
+            <button
+              type="button"
+              class="btn"
+              id="printBtn"
+              data-i="Print">
+              Print
+            </button>
+
+          </div>
+
+
+          <!-- User guidance -->
+
+          <p
+            class="hint"
+            data-i="Use the step buttons above to go back and edit. Nothing is lost when you switch template or theme.">
+
+            Use the step buttons above to go back and edit.
+            Nothing is lost when you switch template or theme.
+
+          </p>
+
+        </section>
+
+
+        <!-- Form navigation -->
+
+        <div class="nav-row">
+
+          <button
+            type="button"
+            class="btn"
+            id="backBtn"
+            data-i="Back">
+            Back
+          </button>
+
+          <button
+            type="button"
+            class="btn primary"
+            id="nextBtn"
+            data-i="Next">
+            Next
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Reset form -->
+
+      <div class="actions">
+
+        <button
+          type="button"
+          class="btn danger"
+          id="resetBtn"
+          data-i="Reset form">
+          Reset form
+        </button>
+
+      </div>
+
     </div>
 
-    <div class="nav-row">
-      <button class="btn" id="backBtn" type="button" data-i="Back">Back</button>
-      <button class="btn danger" id="resetBtn" type="button" data-i="Reset form">Reset form</button>
-      <button class="btn primary" id="nextBtn" type="button">Next</button>
+
+    <!-- ==========================================
+         LIVE COVER PAGE PREVIEW
+    =========================================== -->
+
+    <aside
+      class="preview-pane"
+      aria-label="Cover page preview">
+
+      <div class="pv-title" data-i="Live preview">
+        Live preview
+      </div>
+
+      <div class="preview-frame" id="frame">
+
+        <div class="scaler" id="scaler">
+
+          <article
+            class="page t1"
+            id="page"
+            lang="en">
+          </article>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </main>
+
+
+  <!-- ==========================================
+       ABOUT THE PROJECT
+  =========================================== -->
+
+  <section class="shell about" id="about">
+
+    <div class="card">
+
+      <h2 data-i="About ICT Cover Page Generator">
+        About ICT Cover Page Generator
+      </h2>
+
+      <p
+        data-i="Designed specifically for undergraduate students of the Department of Information and Communication Technology (ICT) at Bangladesh Army University of Science and Technology (BAUST), this utility eliminates manual formatting inconsistencies in Word processors.">
+
+        Designed specifically for undergraduate students of
+        the Department of Information and Communication
+        Technology (ICT) at Bangladesh Army University of
+        Science and Technology (BAUST), this utility eliminates
+        manual formatting inconsistencies in Word processors.
+
+      </p>
+
+      <p
+        data-i="Student and course information is processed locally in your browser. Download your cover page as PDF, PNG or editable Word.">
+
+        Student and course information is processed locally
+        in your browser. Download your cover page as PDF,
+        PNG or editable Word.
+
+      </p>
+
+
+      <!-- Academic specifications -->
+
+      <h3 data-i="Standard Academic Specifications">
+        Standard Academic Specifications
+      </h3>
+
+      <dl class="specs">
+
+        <div>
+
+          <dt data-i="Paper Format">
+            Paper Format
+          </dt>
+
+          <dd data-i="ISO A4 Portrait (210 mm × 297 mm)">
+            ISO A4 Portrait (210 mm × 297 mm)
+          </dd>
+
+        </div>
+
+        <div>
+
+          <dt data-i="Export Quality">
+            Export Quality
+          </dt>
+
+          <dd data-i="High-DPI (300 DPI equivalent) PDF & PNG">
+            High-DPI (300 DPI equivalent) PDF &amp; PNG
+          </dd>
+
+        </div>
+
+        <div>
+
+          <dt data-i="Templates">
+            Templates
+          </dt>
+
+          <dd data-i="5 Academic Layouts">
+            5 Academic Layouts
+          </dd>
+
+        </div>
+
+        <div>
+
+          <dt data-i="Color System">
+            Color System
+          </dt>
+
+          <dd data-i="Pure white background with 5 formal color themes">
+            Pure white background with 5 formal color themes
+          </dd>
+
+        </div>
+
+        <div>
+
+          <dt data-i="Privacy">
+            Privacy
+          </dt>
+
+          <dd data-i="Runs in your browser; your details are never sent to or stored on a server.">
+
+            Runs in your browser; your details are never
+            sent to or stored on a server.
+
+          </dd>
+
+        </div>
+
+      </dl>
+
     </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       PREMIUM FOUR-COLUMN FOOTER
+  =========================================== -->
+
+  <footer class="sf">
+
+    <div class="sf-grid">
+
+
+      <!-- ======================================
+           COLUMN 01 — DISCLAIMER
+      ====================================== -->
+
+      <div class="sf-col sf-disclaimer">
+
+        <h4 data-i="Disclaimer">
+          Disclaimer
+        </h4>
+
+        <p
+          data-i="Unofficial student-made tool, not affiliated with ICT Department of BAUST. Your details stay in this browser.">
+
+          Unofficial student-made tool, not affiliated with
+          ICT Department of BAUST. Your details stay in
+          this browser.
+
+        </p>
+
+      </div>
+
+
+      <!-- ======================================
+           COLUMN 02 — DEVELOPERS AND CONTACT
+      ====================================== -->
+
+      <div class="sf-col sf-developers">
+
+        <h4 data-i="Made by">
+          Made by
+        </h4>
+
+        <div class="developer-names">
+
+          <p>Shahriar Islam Santo</p>
+
+          <p>S M Shahriar Saikat Himel</p>
+
+        </div>
+
+
+        <!-- Emergency contact -->
+
+        <div class="sf-contact">
+
+          <h4 data-i="Contact">
+            Contact
+          </h4>
+
+          <a
+            class="contact-link"
+            href="mailto:080252020518104@baust.edu.bd">
+
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+
+              <rect
+                x="2"
+                y="4"
+                width="20"
+                height="16"
+                rx="2"/>
+
+              <path d="m2 6 10 7L22 6"/>
+
+            </svg>
+
+            <span data-i="Emergency Contact">
+              Emergency Contact
+            </span>
+
+          </a>
+
+          <a
+            class="contact-email"
+            href="mailto:080252020518104@baust.edu.bd">
+
+            080252020518104@baust.edu.bd
+
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- ======================================
+           COLUMN 03 — QUICK LINKS
+      ====================================== -->
+
+      <div class="sf-col sf-links">
+
+        <h4 data-i="Quick links">
+          Quick Links
+        </h4>
+
+        <div class="quick-links">
+
+          <a href="#create">
+
+            <span aria-hidden="true">→</span>
+
+            <span data-i="Create">
+              Create
+            </span>
+
+          </a>
+
+          <a href="#about">
+
+            <span aria-hidden="true">→</span>
+
+            <span data-i="About">
+              About
+            </span>
+
+          </a>
+
+        </div>
+
+
+        <!-- Department Facebook page -->
+
+        <a
+          class="soc facebook-visit"
+          id="social"
+          href="https://www.facebook.com/ICT.BAUST"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true">
+
+            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97H15.83c-1.491 0-1.956.931-1.956 1.887v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+
+          </svg>
+
+          <span data-i="Visit Department Facebook Page">
+            Visit Department Facebook Page
+          </span>
+
+          <span
+            class="external-arrow"
+            aria-hidden="true">
+            ↗
+          </span>
+
+        </a>
+
+      </div>
+
+
+      <!-- ======================================
+           COLUMN 04 — WEBSITE STATISTICS
+      ====================================== -->
+
+      <div class="sf-col sf-statistics" id="stats">
+
+        <h4 data-i="Website Statistics">
+          Website Statistics
+        </h4>
+
+        <div class="stats-grid">
+
+
+          <!-- Total views card -->
+
+          <div class="stat-card">
+
+            <div class="stat-icon">
+
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+
+                <circle cx="12" cy="12" r="3"/>
+
+              </svg>
+
+            </div>
+
+            <div class="stat-info">
+
+              <span data-i="Total Views:">
+                Total Views:
+              </span>
+
+              <strong id="cViews">–</strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- Downloads card -->
+
+          <div class="stat-card">
+
+            <div class="stat-icon">
+
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+
+                <path d="M12 3v12"/>
+
+                <path d="m7 10 5 5 5-5"/>
+
+                <path d="M4 17v4h16v-4"/>
+
+              </svg>
+
+            </div>
+
+            <div class="stat-info">
+
+              <span data-i="Downloads:">
+                Downloads:
+              </span>
+
+              <strong id="cDl">–</strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Copyright bar -->
+
+    <div class="sf-bar">
+
+      &copy; <span id="year">2026</span>
+
+      BAUST ICT Cover Page Generator.
+
+      <span data-i="All rights reserved.">
+        All rights reserved.
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ==========================================
+       HELP DIALOG
+  =========================================== -->
+
+  <dialog id="helpDlg" aria-labelledby="helpTitle">
+
+    <h3 id="helpTitle" data-i="Help">
+      Help
+    </h3>
+
+    <p
+      data-i="Fill in the steps and watch the cover page update on the right. Download it as PDF, PNG or Word when you are done. Your details never leave this browser.">
+
+      Fill in the steps and watch the cover page update
+      on the right. Download it as PDF, PNG or Word when
+      you are done. Your details never leave this browser.
+
+    </p>
+
+    <h4 data-i="Made by">
+      Made by
+    </h4>
+
+    <ul id="credits"></ul>
+
+    <button
+      type="button"
+      class="btn primary"
+      id="helpClose"
+      data-i="Close">
+      Close
+    </button>
+
+  </dialog>
+
+
+  <!-- ==========================================
+       TOAST NOTIFICATION
+  =========================================== -->
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true">
   </div>
 
-  <aside class="preview-pane" aria-label="Live preview">
-    <div class="pv-title" data-i="Live preview">Live preview</div>
-    <div class="preview-frame" id="frame"><div class="scaler" id="scaler"><div id="page" class="page"></div></div></div>
-  </aside>
-</main>
 
-<section class="shell about" id="about">
-  <div class="card">
-    <h2 data-i="About ICT Cover Page Generator">About ICT Cover Page Generator</h2>
-    <p data-i="Designed specifically for undergraduate students of the Department of Information and Communication Technology (ICT) at Bangladesh Army University of Science and Technology (BAUST), this utility eliminates manual formatting inconsistencies in Word processors.">Designed specifically for undergraduate students of the Department of Information and Communication Technology (ICT) at Bangladesh Army University of Science and Technology (BAUST), this utility eliminates manual formatting inconsistencies in Word processors.</p>
-    <p data-i="All student and course details are processed 100% locally inside your web browser—ensuring zero server latency, complete privacy, and instant A4 PDF/PNG export.">All student and course details are processed 100% locally inside your web browser—ensuring zero server latency, complete privacy, and instant A4 PDF/PNG export.</p>
-    <h3 data-i="Standard Academic Specifications">Standard Academic Specifications</h3>
-    <dl class="specs">
-      <div><dt data-i="Paper Format">Paper Format</dt><dd data-i="ISO A4 Portrait (210 mm × 297 mm)">ISO A4 Portrait (210 mm × 297 mm)</dd></div>
-      <div><dt data-i="Export Quality">Export Quality</dt><dd data-i="High-DPI (300 DPI equivalent) PDF & PNG">High-DPI (300 DPI equivalent) PDF &amp; PNG</dd></div>
-      <div><dt data-i="Templates">Templates</dt><dd data-i="5 Academic Layouts">5 Academic Layouts</dd></div>
-      <div><dt data-i="Color System">Color System</dt><dd data-i="Pure white background with 5 formal color themes">Pure white background with 5 formal color themes</dd></div>
-      <div><dt data-i="Privacy">Privacy</dt><dd data-i="Runs in your browser; your details are never sent to or stored on a server.">Runs in your browser; your details are never sent to or stored on a server.</dd></div>
-    </dl>
-  </div>
-</section>
-<div id="toast" class="toast" role="status"></div>
+  <!-- JavaScript fallback -->
 
-<footer class="sf">
-  <div class="sf-grid">
-    <div class="sf-col">
-      <h4 data-i="Disclaimer">Disclaimer</h4>
-      <p data-i="Unofficial student-made tool, not affiliated with ICT Department of BAUST. Your details stay in this browser.">Unofficial student-made tool, not affiliated with ICT Department of BAUST. Your details stay in this browser.</p>
-    </div>
-    <div class="sf-col">
-      <h4 data-i="Made by:">Made by:</h4>
-      <p><b>Shahriar Islam Santo</b></p>
-      <p><b>S M Shahriar Saikat Himel</b></p>
-      <h4 data-i="Contact:">Contact:</h4>
-      <p><a href="mailto:santo.ictbaust25@gmail.com">santo.ictbaust25@gmail.com</a></p>
-      <p><a href="mailto:smrikirinkuta01741@gmail.com">smhimel2023@gmail.com</a></p>
-    </div>
-    <div class="sf-col">
-      <h4 data-i="Quick links">Quick links</h4>
-      <p><button type="button" class="linkbtn" data-help data-i="Help">Help</button></p>
-      <p><a id="social" class="soc" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
-        <span data-i="ICT Department Facebook Page">ICT Department Facebook Page</span></a></p>
-      <p id="stats" hidden><span data-i="Total Views:">Total Views:</span> <b id="cViews">–</b> &nbsp; <span data-i="Downloads:">Downloads:</span> <b id="cDl">–</b></p>
-    </div>
-  </div>
-  <div class="sf-bar">© <span id="year"></span> <span data-i="Cover Page Generator">Cover Page Generator</span> · <span data-i="All rights reserved.">All rights reserved.</span></div>
-</footer>
+  <noscript>
 
-<dialog id="helpDlg">
-  <h3 data-i="Help">Help</h3>
-  <p data-i="Fill in the steps and watch the cover page update on the right. Download it as PDF, PNG or Word when you are done. Your details never leave this browser.">Fill in the steps and watch the cover page update on the right. Download it as PDF, PNG or Word when you are done. Your details never leave this browser.</p>
-  <h4 data-i="Made by">Made by</h4>
-  <ul id="credits"></ul>
-  <button type="button" class="btn primary" id="helpClose" data-i="Close">Close</button>
-</dialog>
+    <p style="padding: 20px; text-align: center;">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-<script src="js/config.js?v=10"></script>
-<script src="js/i18n.js?v=10"></script>
-<script src="js/validation.js?v=10"></script>
-<script src="js/templates.js?v=10"></script>
-<script src="js/preview.js?v=10"></script>
-<script src="js/form.js?v=10"></script>
-<script src="js/download.js?v=10"></script>
-<script src="js/counter.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
+      JavaScript is required to use this website.
+
+      <br>
+
+      এই ওয়েবসাইট ব্যবহার করতে আপনার ব্রাউজারে
+      JavaScript সক্রিয় করুন।
+
+    </p>
+
+  </noscript>
+
+
+  <!-- ==========================================
+       EXTERNAL LIBRARIES
+  =========================================== -->
+
+  <!-- PNG export -->
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">
+  </script>
+
+
+  <!-- PDF export -->
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+  </script>
+
+
+  <!-- Word export -->
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js">
+  </script>
+
+
+  <!-- ==========================================
+       PROJECT JAVASCRIPT FILES
+  =========================================== -->
+
+  <script src="js/config.js?v=13"></script>
+
+  <script src="js/i18n.js?v=13"></script>
+
+  <script src="js/validation.js?v=13"></script>
+
+  <script src="js/templates.js?v=13"></script>
+
+  <script src="js/preview.js?v=13"></script>
+
+  <script src="js/form.js?v=13"></script>
+
+  <script src="js/download.js?v=13"></script>
+
+  <script src="js/counter.js?v=13"></script>
+
+  <script src="js/app.js?v=13"></script>
+
+
+  <!-- ==========================================
+       ADDITIONAL LOCALIZATION
+  =========================================== -->
+
+  <script>
+
+    if (typeof BN !== 'undefined') {
+
+      Object.assign(BN, {
+
+        'Department of Information and Communication Technology (ICT)':
+          'তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি) বিভাগ',
+
+        'Bangladesh Army University of Science and Technology (BAUST)':
+          'বাংলাদেশ আর্মি ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি (বিএইউএসটি)',
+
+        'Contact':
+          'যোগাযোগ',
+
+        'Emergency Contact':
+          'জরুরি যোগাযোগ',
+
+        'Visit Department Facebook Page':
+          'বিভাগের ফেসবুক পেজ ভিজিট করুন',
+
+        'About':
+          'আমাদের সম্পর্কে',
+
+        'Website Statistics':
+          'ওয়েবসাইটের পরিসংখ্যান',
+
+        'Project Proposal':
+          'প্রজেক্ট প্রপোজাল',
+
+        'Presentation Report':
+          'প্রেজেন্টেশন রিপোর্ট',
+
+        'Total Views:':
+          'মোট ভিজিট:',
+
+        'Downloads:':
+          'মোট ডাউনলোড:',
+
+        'Student and course information is processed locally in your browser. Download your cover page as PDF, PNG or editable Word.':
+          'শিক্ষার্থী ও কোর্সের তথ্য আপনার ব্রাউজারেই প্রক্রিয়াকরণ করা হয়। কভার পেজ PDF, PNG অথবা সম্পাদনযোগ্য Word ফরম্যাটে ডাউনলোড করুন।'
+
+      });
+
+    }
+
+  </script>
+
+
+  <!-- ==========================================
+       PRINT AND COPYRIGHT
+  =========================================== -->
+
+  <script>
+
+    const printButton =
+      document.getElementById('printBtn');
+
+    if (printButton) {
+
+      printButton.addEventListener('click', async () => {
+
+        if (typeof App === 'undefined') return;
+
+        if (App.busy || !App.guard()) return;
+
+        if (document.fonts) {
+
+          try {
+
+            await document.fonts.ready;
+
+          } catch {
+
+            // Continue with available fonts.
+
+          }
+
+        }
+
+        window.print();
+
+      });
+
+    }
+
+
+    const copyrightYear =
+      document.getElementById('year');
+
+    if (copyrightYear) {
+
+      copyrightYear.textContent =
+        new Date().getFullYear();
+
+    }
+
+  </script>
+
 </body>
+
 </html>

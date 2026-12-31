@@ -1,102 +1,241 @@
-const Counter = {
-  base() {
-    const config = window.SITE?.counter;
+/* ==========================================
+   BAUST ICT COVER PAGE GENERATOR
+   Website Statistics
+========================================== */
 
-    return config?.namespace
-      ? 'https://abacus.jasoncameron.dev'
-      : null;
+const Counter = {
+
+  initialized: false,
+
+  sessionKey: 'cpg-v',
+
+  base() {
+
+    return (
+      window.SITE?.counter?.endpoint ||
+      'https://abacus.jasoncameron.dev'
+    ).replace(/\/+$/, '');
+
   },
 
+
+  namespace() {
+
+    return window.SITE?.counter?.namespace ||
+      'baust-ict-cover-page-generator';
+
+  },
+
+
   async hit(key, increment = false) {
-    const base = this.base();
-
-    if (!base) return null;
-
-    const namespace = encodeURIComponent(
-      window.SITE.counter.namespace
-    );
 
     const action = increment ? 'hit' : 'get';
-    const counterKey = encodeURIComponent(key);
 
-    const url = `${base}/${action}/${namespace}/${counterKey}`;
+    const namespace =
+      encodeURIComponent(this.namespace());
+
+    const counterKey =
+      encodeURIComponent(key);
+
+    const url =
+      `${this.base()}/${action}/${namespace}/${counterKey}`;
 
     const controller = new AbortController();
 
     const timeout = setTimeout(() => {
       controller.abort();
-    }, 8000);
+    }, 12000);
 
     try {
+
       const response = await fetch(url, {
+        method: 'GET',
         signal: controller.signal,
         cache: 'no-store'
       });
 
-      if (response.status === 404) {
+      if (response.status === 404 && !increment) {
         return 0;
       }
 
       if (!response.ok) {
-        return null;
+
+        throw new Error(
+          `Counter API error: ${response.status}`
+        );
+
       }
 
       const data = await response.json();
 
-      return typeof data.value === 'number'
-        ? data.value
+      const value = Number(data.value);
+
+      return Number.isFinite(value)
+        ? value
         : null;
 
-    } catch {
+    } catch (error) {
+
+      console.warn(
+        'Counter request failed:',
+        key,
+        error
+      );
+
       return null;
 
     } finally {
+
       clearTimeout(timeout);
+
     }
+
   },
 
+
   show(id, value) {
-    const element = document.getElementById(id);
+
+    const element =
+      document.getElementById(id);
 
     if (!element) return;
 
-    element.textContent = value == null
-      ? '–'
-      : value.toLocaleString('en-US');
+    if (value === null || value === undefined) {
+
+      element.textContent = '—';
+
+      element.title =
+        'Statistics temporarily unavailable';
+
+      return;
+
+    }
+
+    element.textContent =
+      Number(value).toLocaleString('en-US');
+
+    element.removeAttribute('title');
+
   },
 
-  async init() {
-    if (!this.base()) return;
 
-    const stats = document.getElementById('stats');
+  async init() {
+
+    if (this.initialized) return;
+
+    const stats =
+      document.getElementById('stats');
 
     if (!stats) return;
 
+    this.initialized = true;
+
     stats.hidden = false;
+
+    this.show('cViews', null);
+
+    this.show('cDl', null);
 
     let firstVisit = true;
 
     try {
-      firstVisit = !sessionStorage.getItem('cpg-v');
-      sessionStorage.setItem('cpg-v', '1');
+
+      firstVisit =
+        !sessionStorage.getItem(this.sessionKey);
+
     } catch {
-      // Continue when browser storage is unavailable.
+
+      // Browser storage may be unavailable.
+
     }
 
-    const [views, downloads] = await Promise.all([
-      this.hit('views', firstVisit),
-      this.hit('downloads')
+    const viewsTask = async () => {
+
+      const views = await this.hit(
+        'views',
+        firstVisit
+      );
+
+      if (views !== null && firstVisit) {
+
+        try {
+
+          sessionStorage.setItem(
+            this.sessionKey,
+            '1'
+          );
+
+        } catch {
+
+          // Continue without session storage.
+
+        }
+
+      }
+
+      this.show('cViews', views);
+
+    };
+
+    const downloadsTask = async () => {
+
+      const downloads =
+        await this.hit('downloads');
+
+      this.show('cDl', downloads);
+
+    };
+
+    await Promise.allSettled([
+      viewsTask(),
+      downloadsTask()
     ]);
 
-    this.show('cViews', views);
-    this.show('cDl', downloads);
   },
 
+
   async download() {
-    if (!this.base()) return;
 
-    const downloads = await this.hit('downloads', true);
+    const downloads =
+      await this.hit('downloads', true);
 
-    this.show('cDl', downloads);
+    if (downloads !== null) {
+
+      this.show('cDl', downloads);
+
+    }
+
   }
+
 };
+
+
+/* Initialize statistics independently */
+
+function initializeCounter() {
+
+  Counter.init().catch(error => {
+
+    console.warn(
+      'Statistics initialization failed:',
+      error
+    );
+
+  });
+
+}
+
+
+if (document.readyState === 'loading') {
+
+  document.addEventListener(
+    'DOMContentLoaded',
+    initializeCounter,
+    { once: true }
+  );
+
+} else {
+
+  initializeCounter();
+
+}

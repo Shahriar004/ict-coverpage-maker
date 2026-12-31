@@ -4,17 +4,14 @@
 ========================================== */
 
 const FIXED = {
-  uni: 'Bangladesh Army University of Science and Technology (BAUST), Saidpur',
-  dept: 'Department of Information and Communication Technology (ICT)'
+  dept: 'Department of Information and Communication Technology (ICT)',
+  uni: 'Bangladesh Army University of Science and Technology (BAUST), Saidpur'
 };
 
 const FIXED_BN = {
-  uni: 'বাংলাদেশ আর্মি ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি (বিএইউএসটি), সৈয়দপুর',
-  dept: 'তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি) বিভাগ'
+  dept: 'তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি) বিভাগ',
+  uni: 'বাংলাদেশ আর্মি ইউনিভার্সিটি অব সায়েন্স অ্যান্ড টেকনোলজি (বিএইউএসটি), সৈয়দপুর'
 };
-
-
-/* Academic color themes */
 
 const THEMES = {
   bw: '#000000',
@@ -24,22 +21,19 @@ const THEMES = {
   charcoal: '#27272A'
 };
 
-
-/* Cover page labels */
-
 const LBL = {
 
   en: {
     cTitle: 'Course Title',
     cCode: 'Course Code',
     name: 'Name',
-    id: 'ID',
+    id: 'Student ID',
     level: 'Level',
     term: 'Term',
     batch: 'Batch',
     dExp: 'Date of Experiment',
     dSub: 'Date of Submission',
-    tName: 'Name of Teacher',
+    tName: 'Name',
     desig: 'Designation',
     sig: 'Signature',
     by: 'Submitted By',
@@ -50,69 +44,78 @@ const LBL = {
     cTitle: 'কোর্সের শিরোনাম',
     cCode: 'কোর্স কোড',
     name: 'নাম',
-    id: 'আইডি',
+    id: 'শিক্ষার্থী আইডি',
     level: 'লেভেল',
     term: 'টার্ম',
     batch: 'ব্যাচ',
     dExp: 'পরীক্ষণের তারিখ',
     dSub: 'জমাদানের তারিখ',
-    tName: 'শিক্ষকের নাম',
+    tName: 'নাম',
     desig: 'পদবি',
     sig: 'স্বাক্ষর',
     by: 'জমাদানকারী',
-    to: 'জমাদান গ্রহণকারী'
+    to: 'যাঁর নিকট জমা দেওয়া হচ্ছে'
   }
 
 };
 
-
-/* Document type translations */
-
 const DOC_NAMES = {
+
   'Assignment': 'অ্যাসাইনমেন্ট',
+
   'Lab Report': 'ল্যাব রিপোর্ট',
+
   'Project Report': 'প্রজেক্ট রিপোর্ট',
+
   'Presentation Report': 'প্রেজেন্টেশন রিপোর্ট',
-  'Project Proposal': 'প্রজেক্ট প্রপোজাল'
+
+  'Project Proposal': 'প্রজেক্ট প্রপোজাল',
+
+  'Other': 'অন্যান্য'
+
 };
-
-
-/* Teacher designation translations */
 
 const DESIG_BN = {
+
   'Professor': 'অধ্যাপক',
+
   'Associate Professor': 'সহযোগী অধ্যাপক',
+
   'Assistant Professor': 'সহকারী অধ্যাপক',
+
   'Lecturer': 'প্রভাষক'
+
 };
 
 
-/* Escape user input */
+/* Escape HTML characters */
 
-const esc = value => {
-
-  const characters = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  };
+function esc(value) {
 
   return String(value ?? '').replace(
     /[&<>"']/g,
-    character => characters[character]
+    character => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[character]
   );
 
-};
+}
 
 
-/* Language detection */
+/* Cover page language */
 
-const isBn = data => data.coverLang === 'bn';
+function isBn(data) {
+
+  return data?.coverLang === 'bn';
+
+}
 
 
-/* Compact student information format */
+/* Compact document format */
 
 function isCompactDocument(data) {
 
@@ -124,15 +127,15 @@ function isCompactDocument(data) {
 }
 
 
-/* Bengali number conversion */
+/* Bengali numbers */
 
 function bnDigits(value) {
 
   const digits = '০১২৩৪৫৬৭৮৯';
 
   return String(value ?? '').replace(
-    /\d/g,
-    digit => digits[Number(digit)]
+    /[0-9]/g,
+    number => digits[Number(number)]
   );
 
 }
@@ -159,19 +162,25 @@ function isoToday() {
 }
 
 
-/* Date formatting */
+/* Format academic dates */
 
 function fmtDate(value, bengali = false) {
 
   if (!value) return '';
 
-  const match =
-    /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  const parts = String(value).split('-');
 
-  if (!match) return '';
+  if (parts.length !== 3) {
 
-  const formatted =
-    `${match[3]}/${match[2]}/${match[1]}`;
+    return bengali
+      ? bnDigits(value)
+      : String(value);
+
+  }
+
+  const [year, month, day] = parts;
+
+  const formatted = `${day}/${month}/${year}`;
 
   return bengali
     ? bnDigits(formatted)
@@ -179,54 +188,74 @@ function fmtDate(value, bengali = false) {
 
 }
 
-const today = () => fmtDate(isoToday());
+
+function today(bengali = false) {
+
+  return fmtDate(
+    isoToday(),
+    bengali
+  );
+
+}
 
 
 /* Document title */
 
-function docLabel(doc, bengali = false) {
+function docLabel(doc = {}, bengali = false) {
 
   if (doc.type === 'Other') {
 
     return doc.otherType ||
-      (bengali ? 'ডকুমেন্ট' : 'Document');
+      (bengali ? 'প্রতিবেদন' : 'Report');
 
   }
 
-  if (bengali) {
-    return DOC_NAMES[doc.type] || 'ডকুমেন্ট';
-  }
+  const type = doc.type || 'Assignment';
 
-  return doc.type || 'Document';
+  return bengali
+    ? DOC_NAMES[type] || type
+    : type;
 
 }
 
 
 /* Document category */
 
-function docKind(doc, bengali = false) {
+function docKind(doc = {}, bengali = false) {
 
-  const english = {
-    'Assignment': 'Assignment',
-    'Lab Report': 'Experiment',
-    'Project Report': 'Project',
-    'Presentation Report': 'Presentation',
-    'Project Proposal': 'Project Proposal'
+  const kinds = {
+
+    'Assignment': [
+      'Assignment',
+      'অ্যাসাইনমেন্ট'
+    ],
+
+    'Lab Report': [
+      'Experiment',
+      'পরীক্ষণ'
+    ],
+
+    'Project Report': [
+      'Project',
+      'প্রজেক্ট'
+    ],
+
+    'Presentation Report': [
+      'Presentation',
+      'প্রেজেন্টেশন'
+    ],
+
+    'Project Proposal': [
+      'Project Proposal',
+      'প্রজেক্ট প্রপোজাল'
+    ]
+
   };
 
-  const bangla = {
-    'Assignment': 'অ্যাসাইনমেন্ট',
-    'Lab Report': 'পরীক্ষণ',
-    'Project Report': 'প্রজেক্ট',
-    'Presentation Report': 'প্রেজেন্টেশন',
-    'Project Proposal': 'প্রজেক্ট প্রপোজাল'
-  };
+  const kind = kinds[doc.type] ||
+    ['Document', 'ডকুমেন্ট'];
 
-  const names = bengali ? bangla : english;
-
-  return names[doc.type] ||
-    doc.otherType ||
-    (bengali ? 'ডকুমেন্ট' : 'Document');
+  return kind[bengali ? 1 : 0];
 
 }
 
@@ -234,7 +263,7 @@ function docKind(doc, bengali = false) {
 function kindNo(doc, bengali = false) {
 
   return `${docKind(doc, bengali)} ${
-    bengali ? 'নম্বর' : 'No'
+    bengali ? 'নং' : 'No.'
   }`;
 
 }
@@ -243,42 +272,44 @@ function kindNo(doc, bengali = false) {
 function kindName(doc, bengali = false) {
 
   return `${docKind(doc, bengali)} ${
-    bengali ? 'শিরোনাম' : 'Name'
+    bengali ? 'শিরোনাম' : 'Title'
   }`;
 
 }
 
 
+/* Teacher designation */
+
 function desigOf(value, bengali = false) {
 
   return bengali
-    ? DESIG_BN[value] || value
-    : value;
+    ? DESIG_BN[value] || value || ''
+    : value || '';
 
 }
 
 
 /* University logo */
 
-function logoImg(src, alt) {
+function logoImg(
+  src = 'assets/baust-logo.png',
+  alt = 'BAUST Logo'
+) {
 
   return `
     <img
       src="${esc(src)}"
       alt="${esc(alt)}"
+      decoding="async"
     >
   `;
 
 }
 
 
-/* ==========================================
-   COVER PAGE BUILDING BLOCKS
-========================================== */
+/* Cover page building blocks */
 
 const Block = {
-
-  /* University and department */
 
   head(data) {
 
@@ -290,10 +321,7 @@ const Block = {
       <div class="hd">
 
         <div class="logos">
-          ${logoImg(
-            'assets/baust-logo.png',
-            'BAUST Logo'
-          )}
+          ${logoImg()}
         </div>
 
         <div class="dept">
@@ -310,57 +338,61 @@ const Block = {
   },
 
 
-  /* Document heading */
-
   title(data) {
 
     return `
       <div class="doctype">
-        ${esc(docLabel(data.doc, isBn(data)))}
+        ${esc(
+          docLabel(data.doc, isBn(data))
+        )}
       </div>
     `;
 
   },
 
 
-  /* Academic information */
-
   fields(data) {
 
-    const doc = data.doc;
+    const doc = data.doc || {};
 
     const bengali = isBn(data);
 
-    const labels = LBL[bengali ? 'bn' : 'en'];
+    const labels = LBL[
+      bengali ? 'bn' : 'en'
+    ];
+
+    const number = value =>
+      bengali ? bnDigits(value) : value;
 
     return `
       <div class="fields">
 
         <p>
           <b>${labels.cTitle}:</b>
-          ${esc(doc.courseTitle)}
+          <span class="fv">
+            ${esc(doc.courseTitle)}
+          </span>
         </p>
 
         <p>
           <b>${labels.cCode}:</b>
-          ${esc(doc.code)}
+          <span class="fv">
+            ${esc(doc.code)}
+          </span>
         </p>
 
-        ${doc.expNo ? `
-          <p>
-            <b>${esc(kindNo(doc, bengali))}:</b>
+        <p>
+          <b>${kindNo(doc, bengali)}:</b>
+          <span class="fv">
+            ${esc(number(doc.expNo))}
+          </span>
+        </p>
 
-            ${esc(
-              bengali
-                ? bnDigits(doc.expNo)
-                : doc.expNo
-            )}
-          </p>
-        ` : ''}
-
-        <p class="fv">
-          <b>${esc(kindName(doc, bengali))}:</b>
-          ${esc(doc.title)}
+        <p>
+          <b>${kindName(doc, bengali)}:</b>
+          <span class="fv">
+            ${esc(doc.title)}
+          </span>
         </p>
 
         ${doc.desc ? `
@@ -375,81 +407,94 @@ const Block = {
   },
 
 
-  /* Submitted by */
-
   by(data) {
 
     const bengali = isBn(data);
 
     const compact = isCompactDocument(data);
 
-    const labels = LBL[bengali ? 'bn' : 'en'];
+    const labels = LBL[
+      bengali ? 'bn' : 'en'
+    ];
 
-    const number = value => {
+    const doc = data.doc || {};
 
-      return bengali
-        ? bnDigits(value)
-        : value;
+    const students = Array.isArray(data.students)
+      ? data.students
+      : [];
 
-    };
+    const number = value =>
+      bengali ? bnDigits(value) : value;
 
-    const students = data.students.map(student => {
+    const entries = students.map(student => `
 
-      return `
-        <div class="ps ${compact ? 'compact-student' : ''}">
+      <div class="ps ${
+        compact ? 'compact-student' : ''
+      }">
+
+        <p>
+          <b>${labels.name}:</b>
+          ${esc(student.name)}
+        </p>
+
+        <p>
+          <b>${labels.id}:</b>
+          ${esc(number(student.id))}
+        </p>
+
+        ${!compact ? `
 
           <p>
-            ${labels.name}: ${esc(student.name)}
+            <b>${labels.level}:</b>
+            ${esc(number(student.level))}
+
+            <span class="sp"></span>
+
+            <b>${labels.term}:</b>
+            ${esc(number(student.term))}
           </p>
 
           <p>
-            ${labels.id}: ${esc(number(student.id))}
+            <b>${labels.batch}:</b>
+            ${esc(number(student.batch))}
           </p>
 
-          ${!compact ? `
+        ` : ''}
 
-            <p>
-              ${labels.level}:
-              ${esc(number(student.level))}
+      </div>
 
-              <span class="sp"></span>
-
-              ${labels.term}:
-              ${esc(number(student.term))}
-            </p>
-
-            <p>
-              ${labels.batch}:
-              ${esc(number(student.batch))}
-            </p>
-
-          ` : ''}
-
-        </div>
-      `;
-
-    }).join('');
+    `).join('');
 
     return `
       <div>
 
-        <h3 class="bh">
+        <div class="bh">
           ${labels.by}:
-        </h3>
+        </div>
 
-        <div class="box ${compact ? 'compact-box' : ''}">
+        <div class="box ${
+          compact ? 'compact-box' : ''
+        }">
 
-          ${students}
+          ${entries}
 
-          <p class="dt">
-            ${labels.dExp}:
-            ${fmtDate(data.doc.expDate, bengali)}
-          </p>
+          <div class="dt">
 
-          <p>
-            ${labels.dSub}:
-            ${fmtDate(data.doc.subDate, bengali)}
-          </p>
+            <p>
+              <b>${labels.dExp}:</b>
+              ${esc(
+                fmtDate(doc.expDate, bengali)
+              )}
+            </p>
+
+            <p>
+              <b>${labels.dSub}:</b>
+              ${esc(
+                fmtDate(doc.subDate, bengali)
+              )}
+            </p>
+
+          </div>
 
         </div>
 
@@ -459,25 +504,32 @@ const Block = {
   },
 
 
-  /* Submitted to */
-
   to(data) {
 
     const bengali = isBn(data);
 
-    const labels = LBL[bengali ? 'bn' : 'en'];
+    const labels = LBL[
+      bengali ? 'bn' : 'en'
+    ];
 
-    const teachers = data.teachers.map(teacher => `
+    const teachers = Array.isArray(data.teachers)
+      ? data.teachers
+      : [];
+
+    const entries = teachers.map(teacher => `
 
       <div class="ps">
 
         <p>
-          ${labels.tName}: ${esc(teacher.name)}
+          <b>${labels.tName}:</b>
+          ${esc(teacher.name)}
         </p>
 
         <p>
-          ${labels.desig}:
-          ${esc(desigOf(teacher.desig, bengali))}
+          <b>${labels.desig}:</b>
+          ${esc(
+            desigOf(teacher.desig, bengali)
+          )}
         </p>
 
       </div>
@@ -487,17 +539,19 @@ const Block = {
     return `
       <div>
 
-        <h3 class="bh">
+        <div class="bh">
           ${labels.to}:
-        </h3>
+        </div>
 
         <div class="box">
 
-          ${teachers}
+          ${entries}
 
-          <p class="sig">
-            ${labels.sig}:
-          </p>
+          <div class="sig push">
+
+            ${labels.sig}: __________________
+
+          </div>
 
         </div>
 
@@ -509,9 +563,7 @@ const Block = {
 };
 
 
-/* ==========================================
-   ACADEMIC COVER PAGE LAYOUT
-========================================== */
+/* Shared academic layout */
 
 function layout(data) {
 
@@ -539,9 +591,15 @@ function layout(data) {
 /* Five academic templates */
 
 const Templates = {
-  1: layout,
-  2: layout,
-  3: layout,
-  4: layout,
-  5: layout
+
+  1: data => layout(data),
+
+  2: data => layout(data),
+
+  3: data => layout(data),
+
+  4: data => layout(data),
+
+  5: data => layout(data)
+
 };

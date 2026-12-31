@@ -1,488 +1,964 @@
+/* ==========================================
+   BAUST ICT COVER PAGE GENERATOR
+   Main Application Controller
+========================================== */
+
 const KEY = 'baust-ict-cover-v4';
+
 const LAST = 4;
 
-const defaults = () => ({
-  step: 1,
-  maxStep: 1,
+function defaults() {
 
-  template: 1,
-  theme: 'bw',
+  return {
 
-  lang: 'en',
-  coverLang: 'en',
+    step: 1,
 
-  autoSubDate: true,
+    maxStep: 1,
 
-  doc: {
-    type: '',
-    otherType: '',
-    code: '',
-    courseTitle: '',
-    title: '',
-    expNo: '',
-    expDate: '',
-    subDate: isoToday(),
-    desc: ''
-  },
+    template: 1,
 
-  teachers: [LISTS.teachers.blank()],
-  students: [LISTS.students.blank()]
-});
+    theme: 'bw',
+
+    lang: 'en',
+
+    coverLang: 'en',
+
+    autoSubDate: true,
+
+    doc: {
+
+      type: '',
+
+      otherType: '',
+
+      code: '',
+
+      courseTitle: '',
+
+      title: '',
+
+      expNo: '',
+
+      expDate: '',
+
+      subDate: isoToday(),
+
+      desc: ''
+
+    },
+
+    teachers: [
+
+      LISTS.teachers.blank()
+
+    ],
+
+    students: [
+
+      LISTS.students.blank()
+
+    ]
+
+  };
+
+}
 
 let state = defaults();
 
 const App = {
+
   busy: false,
-  ready: false,
+
+  initialized: false,
+
   toastTimer: null,
 
-  save() {
-    Preview.render(state);
+  get(id) {
 
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch {
-      // The form remains usable without browser storage.
+    return document.getElementById(id);
+
+  },
+
+  bind(id, event, handler) {
+
+    const element = this.get(id);
+
+    if (element) {
+
+      element.addEventListener(event, handler);
+
     }
+
   },
 
   load() {
+
+    const initial = defaults();
+
     try {
-      const saved = JSON.parse(localStorage.getItem(KEY));
 
-      if (!saved || !saved.doc) return;
+      const raw = localStorage.getItem(KEY);
 
-      const initial = defaults();
+      if (!raw) {
+
+        state = initial;
+
+        return;
+
+      }
+
+      const saved = JSON.parse(raw);
+
+      if (!saved || typeof saved !== 'object') {
+
+        state = initial;
+
+        return;
+
+      }
 
       state = {
+
         ...initial,
+
         ...saved,
 
         doc: {
+
           ...initial.doc,
-          ...saved.doc
-        },
 
-        teachers: Array.isArray(saved.teachers) && saved.teachers.length
-          ? saved.teachers.map(teacher => ({
-              ...LISTS.teachers.blank(),
-              ...teacher
-            }))
-          : initial.teachers,
+          ...(saved.doc || {})
 
-        students: Array.isArray(saved.students) && saved.students.length
-          ? saved.students.map(student => ({
-              ...LISTS.students.blank(),
-              ...student
-            }))
-          : initial.students
+        }
+
       };
 
-      state.lang = state.lang === 'bn' ? 'bn' : 'en';
+      state.students =
 
-      state.coverLang = state.coverLang === 'bn' ? 'bn' : 'en';
+        Array.isArray(saved.students) &&
+        saved.students.length
 
-      state.template = Templates[state.template]
-        ? Number(state.template)
-        : 1;
+          ? saved.students
+              .filter(item => item && typeof item === 'object')
+              .map(item => ({
 
-      state.theme = Object.hasOwn(THEMES, state.theme)
-        ? state.theme
-        : 'bw';
+                ...LISTS.students.blank(),
 
-      state.maxStep = Math.max(
-        1,
-        Math.min(LAST, Math.trunc(Number(state.maxStep) || 1))
-      );
+                ...item
 
-      state.step = Math.max(
-        1,
-        Math.min(state.maxStep, Math.trunc(Number(state.step) || 1))
-      );
+              }))
 
-      if (state.autoSubDate) {
-        state.doc.subDate = isoToday();
+          : initial.students;
+
+      state.teachers =
+
+        Array.isArray(saved.teachers) &&
+        saved.teachers.length
+
+          ? saved.teachers
+              .filter(item => item && typeof item === 'object')
+              .map(item => ({
+
+                ...LISTS.teachers.blank(),
+
+                ...item
+
+              }))
+
+          : initial.teachers;
+
+      if (!state.students.length) {
+
+        state.students = initial.students;
+
       }
 
-    } catch {
-      state = defaults();
+      if (!state.teachers.length) {
+
+        state.teachers = initial.teachers;
+
+      }
+
+      state.lang =
+
+        state.lang === 'bn' ? 'bn' : 'en';
+
+      state.coverLang =
+
+        state.coverLang === 'bn' ? 'bn' : 'en';
+
+      state.template =
+
+        [1, 2, 3, 4, 5].includes(Number(state.template))
+
+          ? Number(state.template)
+
+          : 1;
+
+      state.theme =
+
+        Object.prototype.hasOwnProperty.call(
+          THEMES,
+          state.theme
+        )
+
+          ? state.theme
+
+          : 'bw';
+
+      state.step = Math.min(
+
+        LAST,
+
+        Math.max(1, Math.trunc(Number(state.step) || 1))
+
+      );
+
+      state.maxStep = Math.min(
+
+        LAST,
+
+        Math.max(
+          state.step,
+          Math.trunc(Number(state.maxStep) || 1)
+        )
+
+      );
+
+      state.autoSubDate =
+
+        saved.autoSubDate !== false;
+
+      if (state.autoSubDate) {
+
+        state.doc.subDate = isoToday();
+
+      }
+
+    } catch (error) {
+
+      console.warn(
+        'Unable to restore saved information:',
+        error
+      );
+
+      state = initial;
+
     }
+
+  },
+
+  save() {
+
+    try {
+
+      localStorage.setItem(
+
+        KEY,
+
+        JSON.stringify(state)
+
+      );
+
+    } catch (error) {
+
+      console.warn(
+        'Local storage unavailable:',
+        error
+      );
+
+    }
+
+    try {
+
+      Preview.render(state);
+
+    } catch (error) {
+
+      console.error(
+        'Live preview rendering failed:',
+        error
+      );
+
+    }
+
   },
 
   toast(message) {
-    const element = document.getElementById('toast');
+
+    const element = this.get('toast');
 
     if (!element) return;
 
-    element.textContent = message;
-    element.classList.add('show');
-
     clearTimeout(this.toastTimer);
 
+    element.textContent = message;
+
+    element.classList.add('show');
+
     this.toastTimer = setTimeout(() => {
+
       element.classList.remove('show');
-    }, 3200);
+
+    }, 3500);
+
   },
 
   labels() {
-    const button = document.getElementById('nextBtn');
 
-    button.textContent = T(
-      state.step === LAST - 1 ? 'Design' : 'Next'
-    );
+    const next = this.get('nextBtn');
+
+    const back = this.get('backBtn');
+
+    if (next) {
+
+      next.textContent = T('Next');
+
+      next.hidden = state.step === LAST;
+
+    }
+
+    if (back) {
+
+      back.textContent = T('Back');
+
+      back.disabled = state.step === 1;
+
+    }
+
   },
 
-  show(step) {
-    step = Math.max(1, Math.min(LAST, Number(step) || 1));
+  show(scroll = false) {
 
-    state.step = step;
-    state.maxStep = Math.max(state.maxStep, step);
+    document.querySelectorAll('.step')
+      .forEach(section => {
 
-    document.querySelectorAll('.step').forEach(section => {
-      section.hidden = Number(section.dataset.step) !== step;
-    });
+        section.hidden =
 
-    document.querySelectorAll('#steps li').forEach((item, index) => {
-      const current = index + 1;
-      const button = item.querySelector('button');
+          Number(section.dataset.step) !== state.step;
 
-      item.classList.toggle('active', current === step);
+      });
 
-      item.classList.toggle(
-        'done',
-        current !== step && current <= state.maxStep
-      );
+    document.querySelectorAll('#steps li')
+      .forEach((item, index) => {
 
-      button.disabled = current > state.maxStep;
+        const number = index + 1;
 
-      if (current === step) {
-        button.setAttribute('aria-current', 'step');
-      } else {
-        button.removeAttribute('aria-current');
-      }
-    });
+        item.classList.toggle(
 
-    const progress = Math.round(
-      (step - 1) * 100 / (LAST - 1)
+          'active',
+
+          number === state.step
+
+        );
+
+        item.classList.toggle(
+
+          'done',
+
+          number < state.step
+
+        );
+
+        const button = item.querySelector('button');
+
+        if (button) {
+
+          button.disabled = number > state.maxStep;
+
+          if (number === state.step) {
+
+            button.setAttribute('aria-current', 'step');
+
+          } else {
+
+            button.removeAttribute('aria-current');
+
+          }
+
+        }
+
+      });
+
+    const percentage = Math.round(
+
+      state.step / LAST * 100
+
     );
 
-    document.getElementById('pct').textContent =
-      `${progress}%`;
+    const pct = this.get('pct');
 
-    document.getElementById('barFill').style.width =
-      `${progress}%`;
+    const bar = this.get('barFill');
 
-    document.getElementById('backBtn').style.visibility =
-      step === 1 ? 'hidden' : 'visible';
+    if (pct) {
 
-    document.getElementById('nextBtn').style.visibility =
-      step === LAST ? 'hidden' : 'visible';
+      pct.textContent = `${percentage}%`;
+
+    }
+
+    if (bar) {
+
+      bar.style.width = `${percentage}%`;
+
+    }
+
+    const template = this.get('tplSel');
+
+    const theme = this.get('themeSel');
+
+    const language = this.get('coverLangSel');
+
+    if (template) {
+
+      template.value = String(state.template);
+
+    }
+
+    if (theme) {
+
+      theme.value = state.theme;
+
+    }
+
+    if (language) {
+
+      language.value = state.coverLang;
+
+    }
 
     this.labels();
 
-    if (step === LAST) {
-      document.getElementById('tplSel').value = state.template;
-      document.getElementById('themeSel').value = state.theme;
-      document.getElementById('coverLangSel').value = state.coverLang;
-    }
-
     this.save();
 
-    if (this.ready) {
-      document.getElementById('create').scrollIntoView({
+    if (scroll) {
+
+      this.get('create')?.scrollIntoView({
+
         behavior: 'smooth',
+
         block: 'start'
+
       });
+
     }
+
   },
 
-  go(target) {
-    const root = document.getElementById('stepBox');
+  go(step) {
 
-    target = Math.max(1, Math.min(LAST, target));
+    const target = Number(step);
 
-    for (let step = 1; step < target; step++) {
-      if (!Validation.check(step, state, root)) {
-        this.show(step);
+    if (!Number.isInteger(target)) return;
 
-        Validation.check(step, state, root);
+    if (target < 1 || target > LAST) return;
 
-        this.toast(T('Please fix the highlighted fields.'));
+    const root = this.get('stepBox');
 
-        return;
+    if (target > state.step) {
+
+      for (let current = state.step; current < target; current++) {
+
+        if (!Validation.check(current, state, root)) {
+
+          state.step = current;
+
+          this.show();
+
+          Validation.check(current, state, root);
+
+          this.toast(
+
+            T('Please fix the highlighted fields.')
+
+          );
+
+          return;
+
+        }
+
       }
+
     }
 
-    this.show(target);
+    state.step = target;
+
+    state.maxStep = Math.max(
+
+      state.maxStep,
+
+      target
+
+    );
+
+    this.show(true);
+
   },
 
   guard() {
-    const root = document.getElementById('stepBox');
+
+    const root = this.get('stepBox');
 
     for (let step = 1; step < LAST; step++) {
+
       if (!Validation.check(step, state, root)) {
-        this.show(step);
+
+        state.step = step;
+
+        this.show(true);
 
         Validation.check(step, state, root);
 
         this.toast(
+
           T('Please fill in all information before downloading.')
+
         );
 
         return false;
+
       }
+
     }
 
     return true;
+
   },
 
   async run(action, label) {
-    if (this.busy || !this.guard()) return;
+
+    if (this.busy) return;
+
+    if (!this.guard()) return;
 
     this.busy = true;
 
-    const buttons = document.querySelectorAll('.actions .btn');
+    const buttons = [
+
+      this.get('dlPdf'),
+
+      this.get('dlPng'),
+
+      this.get('dlDocx'),
+
+      this.get('printBtn')
+
+    ].filter(Boolean);
 
     buttons.forEach(button => {
+
       button.disabled = true;
+
     });
 
     try {
+
+      Preview.render(state);
+
+      if (document.fonts) {
+
+        await document.fonts.ready;
+
+      }
+
       await action();
 
       this.toast(`${label} ${T('ready.')}`);
 
-      Counter.download();
+      if (typeof Counter !== 'undefined') {
+
+        Counter.download().catch(console.warn);
+
+      }
 
     } catch (error) {
-      console.error(error);
+
+      console.error('Export failed:', error);
 
       this.toast(
-        `${label}: ${error.message || 'Download failed.'}`
+
+        state.lang === 'bn'
+
+          ? 'ডাউনলোড সম্পন্ন হয়নি। আবার চেষ্টা করুন।'
+
+          : 'Export failed. Please try again.'
+
       );
 
     } finally {
+
       this.busy = false;
 
       buttons.forEach(button => {
+
         button.disabled = false;
+
       });
+
     }
+
   },
 
   setLang(language) {
+
     state.lang = language === 'bn' ? 'bn' : 'en';
 
     state.coverLang = state.lang;
 
-    document.getElementById('coverLangSel').value =
-      state.coverLang;
-
     applyLang();
+
     Form.fill();
 
-    Validation.clear(document.getElementById('stepBox'));
+    this.show();
 
-    this.labels();
-    this.save();
   },
 
   sample() {
-    Object.assign(state.doc, {
-      type: 'Assignment',
+
+    state.doc = {
+
+      type: 'Lab Report',
+
       otherType: '',
-      code: 'ICT2202',
-      courseTitle: 'Introduction to ICT',
-      title: 'Sample Assignment Title',
+
+      code: 'ICT 2100',
+
+      courseTitle: 'ICT Project I',
+
+      title: 'Website Design',
+
       expNo: '01',
+
       expDate: isoToday(),
+
       subDate: isoToday(),
+
       desc: ''
-    });
+
+    };
 
     state.autoSubDate = true;
 
-    state.teachers = [{
-      name: 'Sample Teacher',
-      desig: 'Assistant Professor'
-    }];
+    state.teachers = [
 
-    state.students = [{
-      name: 'Sample Student',
-      id: '0000000000000000',
-      level: '2',
-      term: 'I',
-      batch: '21st'
-    }];
+      {
+
+        name: 'Sample Teacher',
+
+        desig: 'Lecturer'
+
+      }
+
+    ];
+
+    state.students = [
+
+      {
+
+        name: 'Sample Student',
+
+        id: '2500000',
+
+        level: '2',
+
+        term: '1',
+
+        batch: '2025'
+
+      }
+
+    ];
+
+    state.step = 1;
+
+    state.maxStep = LAST;
 
     Form.fill();
 
-    Validation.clear(document.getElementById('stepBox'));
-
-    this.save();
+    this.show(true);
 
     this.toast(T('Sample data filled.'));
+
   },
 
   reset() {
-    const message = T(
-      'Reset the form? All entered information will be deleted.'
+
+    const confirmed = window.confirm(
+
+      T('Reset the form? All entered information will be deleted.')
+
     );
 
-    if (!window.confirm(message)) return;
+    if (!confirmed) return;
 
     const language = state.lang;
 
-    state = {
-      ...defaults(),
-      lang: language,
-      coverLang: language
-    };
+    state = defaults();
 
-    Validation.clear(document.getElementById('stepBox'));
+    state.lang = language;
+
+    state.coverLang = language;
+
+    Validation.clear(this.get('stepBox'));
+
+    applyLang();
 
     Form.fill();
-    applyLang();
 
-    this.show(1);
+    this.show(true);
 
     this.toast(T('Form reset.'));
+
   },
 
-  init() {
-    this.load();
+  setupCredits() {
 
-    Form.init();
-    applyLang();
+    const credits = this.get('credits');
 
-    const get = id => document.getElementById(id);
+    if (credits) {
 
-    get('nextBtn').onclick = () => {
-      this.go(state.step + 1);
-    };
+      credits.replaceChildren();
 
-    get('backBtn').onclick = () => {
-      this.show(state.step - 1);
-    };
+      const entries = window.SITE?.credits || [];
 
-    document.querySelectorAll('#steps button').forEach(button => {
-      button.onclick = () => {
-        const step = Number(button.dataset.step);
+      entries.forEach(person => {
 
-        if (step > state.step) {
-          this.go(step);
-        } else {
-          this.show(step);
+        const item = document.createElement('li');
+
+        item.textContent = person.name || '';
+
+        if (
+
+          person.name === 'Emergency Contact' &&
+
+          person.email
+
+        ) {
+
+          const link = document.createElement('a');
+
+          link.href = `mailto:${person.email}`;
+
+          link.textContent = person.email;
+
+          item.append(
+
+            document.createTextNode(' — '),
+
+            link
+
+          );
+
         }
-      };
+
+        credits.append(item);
+
+      });
+
+    }
+
+    const year = this.get('year');
+
+    if (year) {
+
+      year.textContent = new Date().getFullYear();
+
+    }
+
+    const social = this.get('social');
+
+    if (social && window.SITE?.deptPageUrl) {
+
+      social.href = window.SITE.deptPageUrl;
+
+    }
+
+  },
+
+  setupEvents() {
+
+    this.bind('nextBtn', 'click', () => {
+
+      this.go(state.step + 1);
+
     });
 
-    get('tplSel').onchange = event => {
-      const template = Number(event.target.value);
+    this.bind('backBtn', 'click', () => {
 
-      state.template = Templates[template] ? template : 1;
+      this.go(state.step - 1);
+
+    });
+
+    document.querySelectorAll('#steps button')
+      .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+          this.go(Number(button.dataset.step));
+
+        });
+
+      });
+
+    this.bind('tplSel', 'change', event => {
+
+      state.template = Number(event.target.value) || 1;
 
       this.save();
-    };
 
-    get('themeSel').onchange = event => {
-      const theme = event.target.value;
+    });
 
-      state.theme = Object.hasOwn(THEMES, theme) ? theme : 'bw';
+    this.bind('themeSel', 'change', event => {
+
+      state.theme = event.target.value;
 
       this.save();
-    };
 
-    get('coverLangSel').onchange = event => {
+    });
+
+    this.bind('coverLangSel', 'change', event => {
+
       state.coverLang = event.target.value === 'bn'
+
         ? 'bn'
+
         : 'en';
 
       this.save();
-    };
 
-    get('dlPdf').onclick = () => {
-      this.run(() => Download.pdf(), 'PDF');
-    };
+    });
 
-    get('dlPng').onclick = () => {
-      this.run(() => Download.png(), 'PNG');
-    };
+    document.querySelectorAll('#langSw button')
+      .forEach(button => {
 
-    get('dlDocx').onclick = () => {
-      this.run(() => Download.docx(), 'Word');
-    };
+        button.addEventListener('click', () => {
 
-    get('sampleBtn').onclick = () => {
+          this.setLang(button.dataset.l);
+
+        });
+
+      });
+
+    this.bind('sampleBtn', 'click', () => {
+
       this.sample();
-    };
 
-    get('resetBtn').onclick = () => {
+    });
+
+    this.bind('resetBtn', 'click', () => {
+
       this.reset();
-    };
 
-    document.querySelectorAll('#langSw button').forEach(button => {
-      button.onclick = () => {
-        this.setLang(button.dataset.l);
-      };
     });
 
-    const dialog = get('helpDlg');
-    const config = window.SITE || {};
+    this.bind('dlPdf', 'click', () => {
 
-    document.querySelectorAll('[data-help]').forEach(button => {
-      button.onclick = () => {
-        if (!dialog.open) dialog.showModal();
-      };
+      this.run(() => Download.pdf(state), 'PDF');
+
     });
 
-    get('helpClose').onclick = () => {
-      dialog.close();
-    };
+    this.bind('dlPng', 'click', () => {
 
-    const credits = get('credits');
+      this.run(() => Download.png(state), 'PNG');
 
-    credits.replaceChildren();
-
-    (config.credits || []).forEach(person => {
-      const item = document.createElement('li');
-      const name = document.createElement('b');
-      const email = document.createElement('a');
-
-      name.textContent = person.name;
-
-      email.href = `mailto:${person.email}`;
-      email.textContent = person.email;
-
-      item.append(name, ' — ', email);
-      credits.append(item);
     });
 
-    get('year').textContent = new Date().getFullYear();
+    this.bind('dlDocx', 'click', () => {
 
-    const social = get('social');
+      this.run(() => Download.docx(state), 'Word');
 
-    if (config.deptPageUrl) {
-      social.href = config.deptPageUrl;
+    });
 
-    } else {
-      social.onclick = event => {
-        event.preventDefault();
+    document.querySelectorAll('[data-help]')
+      .forEach(button => {
 
-        this.toast(
-          T('Department page link is not added yet.')
-        );
-      };
+        button.addEventListener('click', () => {
+
+          const dialog = this.get('helpDlg');
+
+          if (dialog && !dialog.open) {
+
+            dialog.showModal();
+
+          }
+
+        });
+
+      });
+
+    this.bind('helpClose', 'click', () => {
+
+      this.get('helpDlg')?.close();
+
+    });
+
+  },
+
+  init() {
+
+    if (this.initialized) return;
+
+    this.initialized = true;
+
+    this.load();
+
+    try {
+
+      Preview.render(state);
+
+    } catch (error) {
+
+      console.error('Initial preview failed:', error);
+
     }
 
-    this.show(state.step);
+    try {
 
-    this.ready = true;
+      applyLang();
 
-    Counter.init();
+      Form.init();
+
+      this.setupEvents();
+
+      this.setupCredits();
+
+      this.show();
+
+    } catch (error) {
+
+      console.error('Application initialization failed:', error);
+
+      this.toast(
+
+        'Application could not initialize completely.'
+
+      );
+
+    }
+
+    if (typeof Counter !== 'undefined') {
+
+      Counter.init().catch(console.warn);
+
+    }
+
   }
+
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+
+  document.addEventListener(
+
+    'DOMContentLoaded',
+
+    () => App.init(),
+
+    { once: true }
+
+  );
+
+} else {
+
   App.init();
-});
+
+}

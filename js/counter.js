@@ -9,6 +9,9 @@ const Counter = {
 
   sessionKey: 'cpg-v',
 
+  pending: null,
+
+
   base() {
 
     return (
@@ -18,6 +21,7 @@ const Counter = {
 
   },
 
+
   namespace() {
 
     return window.SITE?.counter?.namespace ||
@@ -25,18 +29,14 @@ const Counter = {
 
   },
 
+
   async hit(key, increment = false) {
 
     const action = increment ? 'hit' : 'get';
 
-    const namespace =
-      encodeURIComponent(this.namespace());
-
-    const counterKey =
-      encodeURIComponent(key);
-
-    const url =
-      `${this.base()}/${action}/${namespace}/${counterKey}`;
+    const url = `${this.base()}/${action}/${
+      encodeURIComponent(this.namespace())
+    }/${encodeURIComponent(key)}`;
 
     const controller = new AbortController();
 
@@ -52,49 +52,42 @@ const Counter = {
 
         method: 'GET',
 
-        signal: controller.signal,
+        cache: 'no-store',
 
-        cache: 'no-store'
+        signal: controller.signal
 
       });
-
-      if (response.status === 404 && !increment) {
-
-        return 0;
-
-      }
 
       if (!response.ok) {
 
         throw new Error(
-          `Counter API error: ${response.status}`
+          `Counter API: HTTP ${response.status}`
         );
 
       }
 
-      const data = await response.json();
+      const result = await response.json();
 
       if (
-        data.value === null ||
-        data.value === undefined ||
-        data.value === ''
+        result.value === null ||
+        result.value === undefined ||
+        result.value === ''
       ) {
 
         return null;
 
       }
 
-      const value = Number(data.value);
+      const value = Number(result.value);
 
-      return Number.isFinite(value) && value >= 0
+      return Number.isSafeInteger(value) && value >= 0
         ? value
         : null;
 
     } catch (error) {
 
       console.warn(
-        'Counter request failed:',
-        key,
+        `Counter error (${key}):`,
         error
       );
 
@@ -107,6 +100,7 @@ const Counter = {
     }
 
   },
+
 
   show(id, value) {
 
@@ -126,21 +120,35 @@ const Counter = {
     }
 
     element.textContent =
-      Number(value).toLocaleString('en-US');
+      value.toLocaleString('en-US');
 
     element.removeAttribute('title');
 
   },
 
-  async init() {
 
-    if (this.initialized) return;
+  init() {
+
+    if (this.initialized) {
+
+      return this.pending || Promise.resolve();
+
+    }
+
+    this.initialized = true;
+
+    this.pending = this.load();
+
+    return this.pending;
+
+  },
+
+
+  async load() {
 
     const stats = document.getElementById('stats');
 
     if (!stats) return;
-
-    this.initialized = true;
 
     stats.hidden = false;
 
@@ -153,64 +161,54 @@ const Counter = {
 
     } catch {
 
-      // Browser storage is unavailable.
+      // Continue without session storage.
 
     }
 
-    const viewsTask = async () => {
+    const [views, downloads] = await Promise.all([
 
-      const views = await this.hit(
-        'views',
-        firstVisit
-      );
+      this.hit('views', firstVisit),
 
-      if (views !== null && firstVisit) {
-
-        try {
-
-          sessionStorage.setItem(
-            this.sessionKey,
-            '1'
-          );
-
-        } catch {
-
-          // Continue without browser storage.
-
-        }
-
-      }
-
-      this.show('cViews', views);
-
-    };
-
-    const downloadsTask = async () => {
-
-      const downloads = await this.hit('downloads');
-
-      this.show('cDl', downloads);
-
-    };
-
-    await Promise.allSettled([
-
-      viewsTask(),
-
-      downloadsTask()
+      this.hit('downloads')
 
     ]);
 
+    if (views !== null && firstVisit) {
+
+      try {
+
+        sessionStorage.setItem(
+          this.sessionKey,
+          '1'
+        );
+
+      } catch {
+
+        // Continue without session storage.
+
+      }
+
+    }
+
+    this.show('cViews', views);
+
+    this.show('cDl', downloads);
+
   },
+
 
   async download() {
 
-    const downloads =
-      await this.hit('downloads', true);
+    await this.init();
 
-    if (downloads !== null) {
+    const value = await this.hit(
+      'downloads',
+      true
+    );
 
-      this.show('cDl', downloads);
+    if (value !== null) {
+
+      this.show('cDl', value);
 
     }
 
@@ -218,7 +216,10 @@ const Counter = {
 
 };
 
-function initializeCounter() {
+
+/* Independent initialization */
+
+function startStatistics() {
 
   Counter.init().catch(error => {
 
@@ -231,20 +232,17 @@ function initializeCounter() {
 
 }
 
+
 if (document.readyState === 'loading') {
 
   document.addEventListener(
-
     'DOMContentLoaded',
-
-    initializeCounter,
-
+    startStatistics,
     { once: true }
-
   );
 
 } else {
 
-  initializeCounter();
+  startStatistics();
 
 }

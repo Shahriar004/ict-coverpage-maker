@@ -1,14 +1,15 @@
 /* ==========================================
    BAUST ICT COVER PAGE GENERATOR
-   Live Preview Management
+   Live Preview
 ========================================== */
 
 const Preview = {
 
   width: 794,
+
   height: 1123,
+
   observer: null,
-  animationFrame: null,
 
   render(data) {
 
@@ -17,71 +18,62 @@ const Preview = {
     if (!page || !data) return;
 
     const templateNumber =
-      [1, 2, 3, 4, 5].includes(Number(data.template))
+      [1, 2, 3, 4, 5].includes(
+        Number(data.template)
+      )
         ? Number(data.template)
         : 1;
 
     const template =
       Templates[templateNumber] || Templates[1];
 
-    const students = Array.isArray(data.students)
-      ? data.students
-      : [];
-
-    const teachers = Array.isArray(data.teachers)
-      ? data.teachers
-      : [];
-
     const dense =
-      students.length > 2 ||
-      teachers.length > 2;
-
-    const bengali = data.coverLang === 'bn';
+      data.students.length > 2 ||
+      data.teachers.length > 2;
 
     page.className = [
       'page',
       `t${templateNumber}`,
       dense ? 'dense' : '',
-      bengali ? 'lang-bn' : ''
+      isBn(data) ? 'lang-bn' : ''
     ].filter(Boolean).join(' ');
 
-    page.lang = bengali ? 'bn' : 'en';
+    page.lang = isBn(data) ? 'bn' : 'en';
 
     page.style.setProperty(
       '--c',
-      THEMES[data.theme] || THEMES.bw || '#000000'
+      THEMES[data.theme] || THEMES.bw
     );
 
-    page.innerHTML = template({
-      ...data,
-      doc: data.doc || {},
-      students,
-      teachers
-    });
+    page.innerHTML = template(data);
 
     this.fit();
+
     this.observe();
 
   },
 
+
   fit() {
 
     const frame = document.getElementById('frame');
-    const scaler = document.getElementById('scaler');
-    const page = document.getElementById('page');
 
-    if (!frame || !scaler || !page) return;
+    const scaler = document.getElementById('scaler');
+
+    if (!frame || !scaler) return;
 
     const style = getComputedStyle(frame);
 
-    const paddingLeft =
-      parseFloat(style.paddingLeft) || 0;
+    const horizontalPadding =
+      (parseFloat(style.paddingLeft) || 0) +
+      (parseFloat(style.paddingRight) || 0);
 
-    const paddingRight =
-      parseFloat(style.paddingRight) || 0;
+    const verticalPadding =
+      (parseFloat(style.paddingTop) || 0) +
+      (parseFloat(style.paddingBottom) || 0);
 
     const availableWidth =
-      frame.clientWidth - paddingLeft - paddingRight;
+      frame.clientWidth - horizontalPadding;
 
     if (availableWidth <= 0) return;
 
@@ -90,50 +82,31 @@ const Preview = {
       availableWidth / this.width
     );
 
-    scaler.style.position = 'relative';
-    scaler.style.transform = 'none';
+    scaler.style.width = `${this.width}px`;
 
-    scaler.style.width =
-      `${this.width * scale}px`;
+    scaler.style.height = `${this.height}px`;
 
-    scaler.style.height =
-      `${this.height * scale}px`;
+    scaler.style.transformOrigin = 'top left';
 
-    scaler.style.margin = '0 auto';
-    scaler.style.flexShrink = '0';
+    scaler.style.transform = `scale(${scale})`;
 
-    page.style.position = 'absolute';
-    page.style.top = '0';
-    page.style.left = '0';
+    scaler.style.marginLeft =
+      `${Math.max(
+        0,
+        (availableWidth - this.width * scale) / 2
+      )}px`;
 
-    page.style.width = `${this.width}px`;
-    page.style.height = `${this.height}px`;
+    scaler.style.marginRight = '0';
 
-    page.style.margin = '0';
-    page.style.boxSizing = 'border-box';
-
-    page.style.transformOrigin = 'top left';
-    page.style.transform = `scale(${scale})`;
+    frame.style.height = `${
+      this.height * scale +
+      verticalPadding +
+      frame.offsetHeight -
+      frame.clientHeight
+    }px`;
 
   },
 
-  scheduleFit() {
-
-    if (this.animationFrame !== null) {
-
-      cancelAnimationFrame(this.animationFrame);
-
-    }
-
-    this.animationFrame = requestAnimationFrame(() => {
-
-      this.animationFrame = null;
-
-      this.fit();
-
-    });
-
-  },
 
   observe() {
 
@@ -149,13 +122,17 @@ const Preview = {
 
     this.observer = new ResizeObserver(() => {
 
-      const currentWidth = frame.clientWidth;
+      const width = frame.clientWidth;
 
-      if (currentWidth !== previousWidth) {
+      if (width !== previousWidth) {
 
-        previousWidth = currentWidth;
+        previousWidth = width;
 
-        this.scheduleFit();
+        requestAnimationFrame(() => {
+
+          this.fit();
+
+        });
 
       }
 
@@ -167,23 +144,26 @@ const Preview = {
 
 };
 
+
 window.addEventListener('resize', () => {
 
-  Preview.scheduleFit();
+  Preview.fit();
 
 });
+
 
 window.addEventListener('load', () => {
 
-  Preview.scheduleFit();
+  Preview.fit();
 
 });
+
 
 if (document.fonts) {
 
   document.fonts.ready.then(() => {
 
-    Preview.scheduleFit();
+    Preview.fit();
 
   }).catch(console.warn);
 

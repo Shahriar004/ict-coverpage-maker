@@ -6,64 +6,76 @@
 const Counter = {
 
   initialized: false,
-
-  sessionKey: 'cpg-v',
-
   pending: null,
 
+  sessionKey: 'cpg-v',
+  cacheKey: 'baust-ict-statistics',
 
   base() {
-
     return (
       window.SITE?.counter?.endpoint ||
       'https://abacus.jasoncameron.dev'
     ).replace(/\/+$/, '');
-
   },
-
 
   namespace() {
-
     return window.SITE?.counter?.namespace ||
       'baust-ict-cover-page-generator';
-
   },
 
+  readCache() {
+    try {
+      return JSON.parse(
+        localStorage.getItem(this.cacheKey) || '{}'
+      ) || {};
+    } catch {
+      return {};
+    }
+  },
+
+  writeCache(key, value) {
+    try {
+      const cache = this.readCache();
+
+      cache[key] = value;
+
+      localStorage.setItem(
+        this.cacheKey,
+        JSON.stringify(cache)
+      );
+    } catch {
+      // Storage unavailable.
+    }
+  },
 
   async hit(key, increment = false) {
 
     const action = increment ? 'hit' : 'get';
 
-    const url = `${this.base()}/${action}/${
-      encodeURIComponent(this.namespace())
-    }/${encodeURIComponent(key)}`;
+    const url =
+      `${this.base()}/${action}/` +
+      `${encodeURIComponent(this.namespace())}/` +
+      `${encodeURIComponent(key)}`;
 
     const controller = new AbortController();
 
-    const timeout = setTimeout(() => {
-
-      controller.abort();
-
-    }, 12000);
+    const timer = setTimeout(
+      () => controller.abort(),
+      15000
+    );
 
     try {
 
       const response = await fetch(url, {
-
         method: 'GET',
-
         cache: 'no-store',
-
         signal: controller.signal
-
       });
 
       if (!response.ok) {
-
         throw new Error(
-          `Counter API: HTTP ${response.status}`
+          `HTTP ${response.status}`
         );
-
       }
 
       const result = await response.json();
@@ -73,21 +85,26 @@ const Counter = {
         result.value === undefined ||
         result.value === ''
       ) {
-
-        return null;
-
+        throw new Error('Invalid counter value');
       }
 
       const value = Number(result.value);
 
-      return Number.isSafeInteger(value) && value >= 0
-        ? value
-        : null;
+      if (
+        !Number.isSafeInteger(value) ||
+        value < 0
+      ) {
+        throw new Error('Invalid counter value');
+      }
+
+      this.writeCache(key, value);
+
+      return value;
 
     } catch (error) {
 
       console.warn(
-        `Counter error (${key}):`,
+        `Statistics error (${key}):`,
         error
       );
 
@@ -95,20 +112,21 @@ const Counter = {
 
     } finally {
 
-      clearTimeout(timeout);
+      clearTimeout(timer);
 
     }
-
   },
 
-
-  show(id, value) {
+  show(id, value, cached = false) {
 
     const element = document.getElementById(id);
 
     if (!element) return;
 
-    if (value === null || value === undefined) {
+    if (
+      value === null ||
+      value === undefined
+    ) {
 
       element.textContent = '—';
 
@@ -116,23 +134,23 @@ const Counter = {
         'Statistics temporarily unavailable';
 
       return;
-
     }
 
     element.textContent =
       value.toLocaleString('en-US');
 
-    element.removeAttribute('title');
-
+    if (cached) {
+      element.title =
+        'Last available count; live update unavailable';
+    } else {
+      element.removeAttribute('title');
+    }
   },
-
 
   init() {
 
     if (this.initialized) {
-
-      return this.pending || Promise.resolve();
-
+      return this.pending;
     }
 
     this.initialized = true;
@@ -140,9 +158,7 @@ const Counter = {
     this.pending = this.load();
 
     return this.pending;
-
   },
-
 
   async load() {
 
@@ -152,17 +168,18 @@ const Counter = {
 
     stats.hidden = false;
 
+    const cache = this.readCache();
+
+    this.show('cViews', cache.views, true);
+    this.show('cDl', cache.downloads, true);
+
     let firstVisit = true;
 
     try {
-
       firstVisit =
         !sessionStorage.getItem(this.sessionKey);
-
     } catch {
-
-      // Continue without session storage.
-
+      // Session storage unavailable.
     }
 
     const [views, downloads] = await Promise.all([
@@ -183,19 +200,22 @@ const Counter = {
         );
 
       } catch {
-
-        // Continue without session storage.
-
+        // Session storage unavailable.
       }
-
     }
 
-    this.show('cViews', views);
+    this.show(
+      'cViews',
+      views ?? cache.views,
+      views === null
+    );
 
-    this.show('cDl', downloads);
-
+    this.show(
+      'cDl',
+      downloads ?? cache.downloads,
+      downloads === null
+    );
   },
-
 
   async download() {
 
@@ -210,14 +230,23 @@ const Counter = {
 
       this.show('cDl', value);
 
+    } else {
+
+      const cache = this.readCache();
+
+      this.show(
+        'cDl',
+        cache.downloads,
+        true
+      );
     }
-
   }
-
 };
 
 
-/* Independent initialization */
+/* ==========================================
+   Independent Initialization
+========================================== */
 
 function startStatistics() {
 
@@ -229,9 +258,7 @@ function startStatistics() {
     );
 
   });
-
 }
-
 
 if (document.readyState === 'loading') {
 

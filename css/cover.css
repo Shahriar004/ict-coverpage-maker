@@ -1,62 +1,563 @@
-.page{--c:#000;width:794px;height:1123px;background:#fff;color:#111;font-family:"Times New Roman",Times,serif;position:relative;padding:72px 56px 64px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
-.page *{box-sizing:border-box}
-.page::after{content:"";position:absolute;inset:34px;border:1px solid var(--c);pointer-events:none}
-.page .logos{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  width:100%;
+.page {
+  --c: #000000;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 794px;
+  height: 1123px;
+  padding: 72px 56px 64px;
+
+  background: #ffffff;
+  color: #111111;
+
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.4;
+
+  box-sizing: border-box;
+  overflow: hidden;
 }
-.page .logos img,.page .logo-ph{height:108px;width:auto;max-width:150px}
-.logo-ph{display:inline-flex;align-items:center;justify-content:center;border:1px dashed #999;color:#777;font:11px Arial;width:84px;text-align:center}
-.hd{text-align:center}
-.dept{margin:18px 0 8px;font-size:21px;font-weight:700;color:var(--c)}
-.uni{font-size:18px;font-weight:700;color:var(--c)}
-.doctype{font-size:54px;font-weight:700;text-align:center;margin:40px 0 36px;color:var(--c)}
-.fields{font-size:24px;line-height:1.35}
-.fields p{margin:0 0 12px}
-.fv{overflow-wrap:anywhere;word-break:break-word}
-.boxes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:auto}
-.bh{font-size:23px;font-weight:700;margin:0 0 10px;color:var(--c)}
-.box{border:1px solid var(--c);padding:18px 16px;min-height:250px;display:flex;flex-direction:column;font-size:19px;line-height:1.35;overflow-wrap:anywhere}
-.box p{margin:0 0 12px}.box p:last-child{margin-bottom:0}.box .sig{margin-top:44px}.box .dt{margin-top:18px}
-.ps+.ps{border-top:1px solid #bbb;margin-top:4px;padding-top:10px}
-.box .push{margin-top:auto;margin-bottom:0}
-.dense .box{font-size:15px}.dense .box p{margin-bottom:6px}
-.dense .fields{font-size:17px}
-.sp{display:inline-block;width:34px}
-/* T2 Modern Minimal */
-.t2::after{display:none}
-.t2{padding-left:92px}
-.t2::before{content:"";position:absolute;left:46px;top:46px;bottom:46px;width:3px;background:var(--c)}
-.t2 .logos{
-  justify-content:center;
-  gap:0;
+
+.page * {
+  box-sizing: border-box;
 }
-.t2 .hd{text-align:left}
-.t2 .doctype{text-align:left;font-size:50pxs;margin:44px 0 34px}
-.t2 .box{border:0;border-top:2px solid var(--c);padding:14px 0 0;min-height:230px}
-/* T3 Navy Professional */
-.t3::after{display:none}
-.t3{border-top:16px solid var(--c);border-bottom:5px solid var(--c)}
-.t3 .logos{justify-content:center;gap:34px}
-.t3 .doctype{border-top:1px solid var(--c);border-bottom:1px solid var(--c);padding:12px 0;margin:44px 0 36px}
-.t3 .box{border:0;border-top:4px solid var(--c);background:#fff}
-/* T4 Black & White Formal */
-.t4::after{inset:30px;border:4px double var(--c)}
-.t4 .doctype{border:1.5px solid var(--c);padding:12px;margin:44px 40px 36px;letter-spacing:3px;text-transform:uppercase;font-size:38px}
-.t4 .box{border-width:2px}
-/* T5 Royal Academic */
-.t5::after{display:none}
-.t5 .hd{border-bottom:3px solid var(--c);padding-bottom:18px}
-.t5 .doctype{text-align:left;border-left:7px solid var(--c);padding-left:18px;font-size:38px;margin:40px 0 32px}
-.t5 .box{border:1.5px solid var(--c);border-top-width:6px}
-@media print{
-  @page{size:A4;margin:0}
-  body *{visibility:hidden}
-  #page,#page *{visibility:visible}
-  #page{position:absolute;left:0;top:0;margin:0}
-  .scaler{transform:none!important;width:auto!important;height:auto!important}
-  .preview-frame{padding:0!important;background:#fff!important;overflow:visible!important}
+
+.page.lang-bn {
+  font-family: "Noto Serif Bengali",
+    "Nirmala UI", serif;
 }
-.boxes>div{display:flex;flex-direction:column}.boxes .box{flex:1}
+
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 34px;
+
+  border: 1px solid var(--c);
+  pointer-events: none;
+}
+
+/* University logo */
+
+.page .logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.page .logos img {
+  display: block;
+  width: auto;
+  height: 108px;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+.page .logo-ph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100px;
+  height: 108px;
+
+  border: 1px dashed #999999;
+  color: #777777;
+
+  font: 12px Arial, sans-serif;
+  text-align: center;
+}
+
+/* Academic heading */
+
+.page .hd {
+  text-align: center;
+}
+
+.page .dept {
+  margin: 18px 0 8px;
+
+  color: var(--c);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.page .uni {
+  color: var(--c);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Document title */
+
+.page .doctype {
+  margin: 40px 0 36px;
+
+  color: var(--c);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Course information */
+
+.page .fields {
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.page .fields p {
+  margin: 0 0 12px;
+}
+
+.page .fv {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Submission details */
+
+.page .boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: auto;
+}
+
+.page .boxes > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page .bh {
+  margin: 0 0 10px;
+
+  color: var(--c);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.page .box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-height: 250px;
+  padding: 18px 16px;
+
+  border: 1px solid var(--c);
+
+  font-size: 19px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.page .box p {
+  margin: 0 0 12px;
+}
+
+.page .box p:last-child {
+  margin-bottom: 0;
+}
+
+.page .box .sig {
+  margin-top: 44px;
+}
+
+.page .box .dt {
+  margin-top: 18px;
+}
+
+.page .ps + .ps {
+  margin-top: 5px;
+  padding-top: 12px;
+  border-top: 1px solid #b8b8b8;
+}
+
+.page .box .push {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.page .sp {
+  display: inline-block;
+  width: 25px;
+}
+
+/* Bengali typography */
+
+.page.lang-bn .dept {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.page.lang-bn .uni {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.page.lang-bn .doctype {
+  font-size: 42px;
+  line-height: 1.5;
+}
+
+.page.lang-bn .fields {
+  font-size: 22px;
+  line-height: 1.65;
+}
+
+.page.lang-bn .bh {
+  font-size: 21px;
+}
+
+.page.lang-bn .box {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Compact layout */
+
+.page.dense .box {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.page.dense .box p {
+  margin-bottom: 6px;
+}
+
+.page.dense .fields {
+  font-size: 17px;
+}
+
+.page.dense .ps + .ps {
+  padding-top: 6px;
+}
+
+.page.dense .box .sig {
+  margin-top: 20px;
+}
+
+/* Template 1: Classic Academic */
+
+.page.t1::after {
+  inset: 34px;
+  border: 1.5px solid var(--c);
+}
+
+/* Template 2: Modern Minimal */
+
+.page.t2 {
+  padding-left: 92px;
+}
+
+.page.t2::after {
+  display: none;
+}
+
+.page.t2::before {
+  content: "";
+  position: absolute;
+
+  top: 46px;
+  bottom: 46px;
+  left: 46px;
+
+  width: 4px;
+  background: var(--c);
+}
+
+.page.t2 .hd {
+  text-align: left;
+}
+
+.page.t2 .doctype {
+  margin: 44px 0 34px;
+  font-size: 46px;
+  text-align: left;
+}
+
+.page.t2 .box {
+  min-height: 230px;
+  padding: 14px 0 0;
+
+  border: 0;
+  border-top: 2px solid var(--c);
+}
+
+/* Template 3: Navy Professional */
+
+.page.t3 {
+  border-top: 14px solid var(--c);
+  border-bottom: 6px solid var(--c);
+}
+
+.page.t3::after {
+  display: none;
+}
+
+.page.t3 .doctype {
+  margin: 40px 0 36px;
+  padding: 12px 0;
+
+  border-top: 1px solid var(--c);
+  border-bottom: 1px solid var(--c);
+}
+
+.page.t3 .box {
+  border: 0;
+  border-top: 4px solid var(--c);
+}
+
+/* Template 4: Formal Academic */
+
+.page.t4::after {
+  inset: 30px;
+  border: 4px double var(--c);
+}
+
+.page.t4 .doctype {
+  margin: 40px 30px 36px;
+  padding: 12px;
+
+  border: 1.5px solid var(--c);
+
+  font-size: 38px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.page.t4.lang-bn .doctype {
+  font-size: 36px;
+  letter-spacing: 0;
+}
+
+.page.t4 .box {
+  border-width: 1.5px;
+}
+
+/* Template 5: Royal Academic */
+
+.page.t5::after {
+  display: none;
+}
+
+.page.t5 .hd {
+  padding-bottom: 20px;
+  border-bottom: 3px solid var(--c);
+}
+
+.page.t5 .doctype {
+  margin: 38px 0 32px;
+  padding-left: 18px;
+
+  border-left: 6px solid var(--c);
+
+  font-size: 38px;
+  text-align: left;
+}
+
+.page.t5 .box {
+  border: 1.5px solid var(--c);
+  border-top-width: 5px;
+}
+
+/* Print layout */
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #page,
+  #page * {
+    visibility: visible;
+  }
+
+  .workspace,
+  .preview-pane,
+  .preview-frame,
+  #scaler {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  #page {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 794px !important;
+    height: 1123px !important;
+    margin: 0 !important;
+    transform: scale(0.9996);
+    transform-origin: top left;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .site-header,
+  .hero,
+  .left,
+  .about,
+  .sf,
+  .toast,
+  dialog {
+    display: none !important;
+  }
+
+}
+
+/* Bengali cover typography */
+
+.page.lang-bn {
+  font-family: "Noto Serif Bengali",
+               "Nirmala UI",
+               serif;
+}
+
+.page.lang-bn .dept,
+.page.lang-bn .uni {
+  line-height: 1.6;
+}
+
+.page.lang-bn .doctype {
+  font-size: 42px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.page.lang-bn .fields {
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+.page.lang-bn .bh {
+  font-size: 21px;
+}
+
+.page.lang-bn .box {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.page.lang-bn.dense .box {
+  font-size: 14px;
+}
+
+.page.lang-bn.dense .fields {
+  font-size: 17px;
+}
+
+.page.lang-bn.t4 .doctype {
+  font-size: 34px;
+}
+/* ==========================================
+   PRESENTATION AND PROJECT PROPOSAL
+   Compact Student Information Layout
+========================================== */
+
+.page .compact-box {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Individual student information */
+
+.page .compact-student {
+  padding: 6px 0;
+  min-width: 0;
+}
+
+
+/* Student name and ID */
+
+.page .compact-student p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+
+/* Separate group members */
+
+.page .compact-student + .compact-student {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #b8b8b8;
+}
+
+
+/* Keep dates at the bottom */
+
+.page .compact-box .dt {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+
+/* Bengali typography */
+
+.page.lang-bn .compact-student {
+  font-family:
+    "Noto Serif Bengali",
+    "Nirmala UI",
+    serif;
+}
+
+.page.lang-bn .compact-student p {
+  line-height: 1.7;
+}
+
+
+/* Multiple student adjustment */
+
+.page.dense .compact-student {
+  padding: 3px 0;
+}
+
+.page.dense .compact-student p {
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.page.dense .compact-student + .compact-student {
+  margin-top: 5px;
+  padding-top: 7px;
+}
+
+.page.dense .compact-box .dt {
+  padding-top: 10px;
+}
